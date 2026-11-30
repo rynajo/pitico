@@ -470,12 +470,502 @@ header nav .nav-profile{color:var(--paper);border-bottom:1px solid currentColor;
 @media(max-width:760px){header nav .nav-profile{font-size:inherit}.edition-card{grid-template-columns:95px minmax(0,1fr)}.profile-identity .profile-actions{width:100%;margin-left:0}.orders-table{display:block;overflow-x:auto}.reader-private .private-book{aspect-ratio:.78}}
 
 </style>
+<style id="sobre-css">
+/* ════ SOBRE A PITICO — o brandbook recriado em HTML ════ */
+#sobre{--pad:clamp(16px,4vw,48px);--uru:#D64A24;--oli:#829E38;--uva:#F5D94A;--man:#C1AEDB;--onz:#A8C8E5;--bas:#6B6B70;--cal:#C1C1C1;background:var(--ink);color:var(--paper);overflow-x:clip}
+#sobre *{box-sizing:border-box}
+#sobre .w{max-width:1440px;margin-inline:auto;padding-left:max(var(--pad),env(safe-area-inset-left,0px));padding-right:max(var(--pad),env(safe-area-inset-right,0px))}
+#sobre section{position:relative;isolation:isolate}
+#sobre .sec{padding-block:clamp(72px,10vw,140px)}
+#sobre .u{background:var(--red)} #sobre .o{background:var(--green)} #sobre .k{background:var(--ink)} #sobre .pp{background:var(--paper);color:var(--ink)}
+#sobre .kick{display:inline-block;font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+#sobre .h{font-family:var(--d);text-transform:uppercase;font-weight:400;line-height:.88;margin:0;text-wrap:balance}
+#sobre .h2{font-size:clamp(3rem,8vw,8rem)}
+#sobre .h3{font-size:clamp(1.8rem,3.4vw,3.2rem)}
+#sobre p{margin:0}
+#sobre .body{max-width:46ch;font-size:clamp(1rem,1.2vw,1.12rem)}
+#sobre .body p+p{margin-top:.8em}
+#sobre .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(32px,5vw,64px)}
+#sobre .head>*{min-width:0}
+#sobre .chip{font:400 1rem/1 var(--d);text-transform:uppercase;letter-spacing:.02em;background:transparent;color:inherit;border:2px solid currentColor;padding:9px 14px 6px;cursor:pointer;transition:background-color .15s,color .15s}
+#sobre .chip[aria-pressed="true"],#sobre .chip[aria-selected="true"],#sobre .chip:hover{background:var(--paper);color:var(--red);border-color:var(--paper)}
+#sobre .pp .chip[aria-pressed="true"],#sobre .pp .chip[aria-selected="true"],#sobre .pp .chip:hover{background:var(--red);color:var(--paper);border-color:var(--red)}
+#sobre .chips{display:flex;flex-wrap:wrap;gap:8px}
+#sobre :focus-visible{outline:3px solid var(--uva);outline-offset:3px}
+#sobre .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:400;background:var(--ink);color:var(--paper);font:400 1.1rem/1 var(--d);text-transform:uppercase;padding:12px 18px 9px;pointer-events:none;transition:opacity .2s,transform .2s}
+#sobre .toast.on{opacity:1;transform:translate(-50%,0)}
+.sb-star{display:block;overflow:visible}
+
+/* abertura */
+.sb-hero{min-height:calc(100svh - env(safe-area-inset-top,0px));display:flex;flex-direction:column;justify-content:flex-end;padding-block:calc(var(--hh) + 40px) clamp(32px,5vw,64px);overflow:hidden}
+.sb-hero .h1{font-size:clamp(3.2rem,min(9.5vw,14vh),11.5rem);line-height:.84;color:var(--green)}
+.sb-hero .h1 span{display:block}
+.sb-hero .h1 .pa{color:var(--paper)}
+.sb-hero .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-top:clamp(20px,3vw,40px)}
+.sb-hero .row p{max-width:44ch;font-size:clamp(1rem,1.3vw,1.2rem)}
+.sb-hero nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:620px}
+.sb-hero nav a{font:400 .95rem/1 var(--d);text-transform:uppercase;color:var(--paper);text-decoration:none;border:1.5px solid var(--paper);padding:7px 10px 5px;transition:background-color .15s,color .15s}
+.sb-hero nav a:hover{background:var(--paper);color:var(--red)}
+.sb-hero .stars{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.sb-hero .stars svg{position:absolute;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+
+/* manifesto */
+.sb-mani .txt{font-family:var(--d);text-transform:uppercase;font-size:clamp(2rem,5.2vw,5.4rem);line-height:.98;max-width:22ch;margin-top:24px}
+.sb-mani .txt span{color:var(--paper);opacity:.16;transition:opacity .25s}
+.sb-mani .txt span.on{opacity:1}
+.sb-mani .txt span.hl.on{color:var(--red)}
+.sb-mani .sign{margin-top:32px;font-weight:300;letter-spacing:.08em;text-transform:uppercase}
+
+/* missão visão valores */
+.sb-mvv .panel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:start;margin-top:clamp(28px,4vw,48px)}
+.sb-mvv .panel>*{min-width:0}
+.sb-mvv .big{font-family:var(--d);text-transform:uppercase;font-size:clamp(2.6rem,6vw,6rem);line-height:.88;color:var(--red)}
+.sb-vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(28px,4vw,48px)}
+.sb-val{perspective:900px;background:none;border:0;padding:0;cursor:pointer;min-height:210px;text-align:left;color:inherit}
+.sb-val .in{position:relative;display:block;width:100%;height:100%;min-height:210px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.sb-val[aria-pressed="true"] .in{transform:rotateY(180deg)}
+.sb-val .f,.sb-val .b{position:absolute;inset:0;backface-visibility:hidden;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between}
+.sb-val .f{background:var(--red);color:var(--paper)}
+.sb-val:nth-child(2) .f{background:var(--green)}
+.sb-val:nth-child(3) .f{background:var(--ink)}
+.sb-val:nth-child(4) .f{background:var(--uva);color:var(--ink)}
+.sb-val .f b{font:400 clamp(1.8rem,3vw,2.8rem)/.9 var(--d);text-transform:uppercase}
+.sb-val .f small{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.sb-val .b{background:var(--paper);color:var(--ink);border:2px solid var(--ink);transform:rotateY(180deg);font-size:1rem;justify-content:center;gap:10px}
+
+/* tom de voz */
+.sb-tom .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.sb-tom .grid>*{min-width:0}
+.sb-axis{display:grid;grid-template-columns:7.5rem minmax(0,1fr) 7.5rem;align-items:center;gap:14px;padding-block:14px;border-bottom:1px solid rgba(253,249,247,.35)}
+.sb-axis span{font:400 1.05rem/1 var(--d);text-transform:uppercase}
+.sb-axis span:last-child{text-align:right}
+.sb-axis .track{position:relative;height:34px}
+.sb-axis .track::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--paper);opacity:.6}
+.sb-axis .mark{position:absolute;top:50%;width:46px;height:18px;transform:translate(-50%,-50%);background:var(--red);border:2px solid var(--paper);pointer-events:none}
+.sb-axis input{position:absolute;inset:0;width:100%;margin:0;opacity:0;cursor:ew-resize}
+.sb-axis .ghost{position:absolute;top:50%;width:2px;height:28px;transform:translate(-50%,-50%);background:var(--uva)}
+.sb-tom .verdict{margin-top:16px;font:400 1.3rem/1 var(--d);text-transform:uppercase;min-height:1.3em}
+.sb-tom .reset{margin-top:12px}
+.sb-pra .bubble{position:relative;margin-top:20px;background:var(--paper);color:var(--ink);padding:clamp(24px,3vw,40px);min-height:220px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.sb-pra .bubble::after{content:"";position:absolute;left:40px;bottom:-22px;border:12px solid transparent;border-top:12px solid var(--paper);border-left:12px solid var(--paper)}
+.sb-pra .bubble q{font:400 clamp(1.9rem,3.6vw,3.4rem)/.95 var(--d);text-transform:uppercase;quotes:none}
+.sb-pra .bubble small{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+
+/* laboratório do logo */
+.sb-logo .lab{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(16px,2.5vw,32px);align-items:stretch}
+.sb-logo .stage{position:relative;min-height:clamp(320px,52vw,600px);display:grid;place-items:center;overflow:hidden;background:var(--red);transition:background-color .35s}
+.sb-logo .stage svg.lg{width:min(78%,820px);height:auto;overflow:visible;transition:width .3s}
+.sb-logo .stage .lg .letters{transition:fill .35s}
+.sb-logo .stage .ov{opacity:0;transition:opacity .35s}
+.sb-logo .stage.grid .ov.g,.sb-logo .stage.prot .ov.p{opacity:1}
+.sb-logo .stage .size{position:absolute;left:16px;bottom:14px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;background:rgba(26,15,11,.55);color:var(--paper)}
+.sb-logo .stage .size.bad{background:var(--uva);color:var(--ink)}
+.sb-logo .ctrl{display:grid;gap:18px;align-content:start;background:var(--ink);padding:20px}
+.sb-logo .ctrl label{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:8px}
+.sb-logo .sw{display:flex;flex-wrap:wrap;gap:8px}
+.sb-logo .sw button{width:44px;height:44px;border:2px solid var(--paper);cursor:pointer;padding:0;position:relative}
+.sb-logo .sw button i{position:absolute;inset:11px;display:block}
+.sb-logo .sw button[aria-pressed="true"]{outline:3px solid var(--uva);outline-offset:2px}
+.sb-logo .ctrl input[type=range]{width:100%;accent-color:var(--red)}
+.sb-logo .ctrl .note{font-size:.85rem;opacity:.85}
+.sb-logo .dont{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(24px,3vw,36px)}
+.sb-logo .dont figure{margin:0;display:grid;gap:8px}
+.sb-logo .dont .bx{aspect-ratio:4/3;display:grid;place-items:center;background:var(--paper);position:relative;overflow:hidden}
+.sb-logo .dont .bx svg{width:62%;height:auto;overflow:visible}
+.sb-logo .dont .bx::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 2px),var(--red) calc(50% - 2px),var(--red) calc(50% + 2px),transparent calc(50% + 2px))}
+.sb-logo .dont figcaption{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+
+/* paleta cheia */
+.sb-pal{height:calc(100svh - var(--hh));min-height:560px;display:grid;grid-template-rows:62fr 38fr;background:var(--ink)}
+.sb-pal .r{display:flex;min-height:0}
+.sb-pal button{all:unset;box-sizing:border-box;position:relative;flex:1 1 0;min-width:0;cursor:pointer;padding:clamp(14px,2vw,28px);display:flex;flex-direction:column;justify-content:space-between;transition:flex-grow .55s cubic-bezier(.2,.7,.2,1);overflow:hidden;isolation:isolate}
+.sb-pal button::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .05 0 0 0 10 -6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sb-pal .r1 button:first-child{flex-grow:2}
+.sb-pal button:hover,.sb-pal button:focus-visible{flex-grow:3!important}
+.sb-pal button:focus-visible{outline:3px solid var(--paper);outline-offset:-6px}
+.sb-pal .nm{font:400 clamp(2.4rem,7vw,8rem)/.8 var(--d);text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg);align-self:flex-start;white-space:nowrap}
+.sb-pal .r2 .nm{font-size:clamp(1.6rem,3.6vw,4rem)}
+.sb-pal .vals{font-size:.8rem;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sb-pal .vals b{display:block;font:400 1.3rem/1 var(--d);margin-bottom:4px}
+.sb-pal .tag{position:absolute;top:clamp(14px,2vw,28px);right:clamp(14px,2vw,28px);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .2s}
+.sb-pal button:hover .tag,.sb-pal button:focus-visible .tag{opacity:.9}
+.sb-pal .lt{color:var(--ink)} .sb-pal .dk{color:var(--paper)}
+.sb-pal-cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:18px;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+
+/* tipografia */
+.sb-type .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start}
+.sb-type .grid>*{min-width:0}
+.sb-type .aa{font:400 clamp(9rem,22vw,22rem)/.78 var(--d);color:var(--green)}
+.sb-type .abc{font-size:clamp(1.2rem,2vw,1.8rem);font-weight:700;line-height:1.2;word-break:break-word;margin-top:18px}
+.sb-type .tools{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:14px;align-items:end;margin-bottom:18px}
+.sb-type .tools label{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:6px}
+.sb-type .tools input[type=text]{width:100%;font:700 1.1rem var(--t);padding:12px 14px;border:2px solid var(--paper);background:transparent;color:var(--paper);outline:none}
+.sb-type .tools input[type=text]:focus{background:rgba(253,249,247,.1)}
+.sb-type .tools input[type=range]{width:100%;accent-color:var(--paper)}
+.sb-type .rows{display:grid}
+.sb-type .rw{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:16px;align-items:baseline;padding-block:12px;border-top:1px solid rgba(253,249,247,.35)}
+.sb-type .rw small{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.sb-type .rw .sm{font-size:var(--ts,44px);line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-type .hier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(28px,4vw,48px)}
+.sb-type .hier>div{background:rgba(26,15,11,.25);padding:16px;display:grid;gap:8px;align-content:start;min-width:0}
+.sb-type .hier small{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+
+/* família estelar */
+.sb-stars .stage{position:relative;height:clamp(420px,62vw,720px);overflow:hidden;background:var(--red);touch-action:none;margin-top:8px}
+.sb-stars .stage .st{position:absolute;left:0;top:0;cursor:grab;touch-action:none}
+.sb-stars .stage .st:active{cursor:grabbing}
+.sb-stars .stage .st svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 10px 18px rgba(26,15,11,.18))}
+.sb-stars .stage .rule{position:absolute;max-width:200px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--paper);border-left:2px solid var(--paper);padding-left:8px;pointer-events:none;opacity:0;transition:opacity .25s}
+.sb-stars .stage.rules .rule{opacity:1}
+.sb-stars .bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:14px}
+
+/* intervenção */
+.sb-draw .pad{position:relative;height:clamp(380px,50vw,620px);background:var(--red);overflow:hidden;touch-action:none;cursor:crosshair;transition:background-color .3s}
+.sb-draw canvas{position:absolute;inset:0;width:100%;height:100%}
+.sb-draw .pad .bg{position:absolute;left:50%;top:50%;width:min(62%,720px);height:auto;transform:translate(-50%,-50%);pointer-events:none;transition:fill .3s}
+.sb-draw .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.sb-draw .bar .sp{flex:1}
+
+/* projeto */
+.sb-proj .tri{display:grid;gap:clamp(48px,7vw,96px)}
+.sb-obj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--paper)}
+.sb-obj button{all:unset;box-sizing:border-box;cursor:pointer;padding:18px 16px 22px 0;border-bottom:2px solid var(--paper);display:grid;gap:10px;align-content:start;min-height:130px}
+.sb-obj button b{font:400 clamp(1.9rem,3.6vw,3.4rem)/.9 var(--d);text-transform:uppercase;transition:color .2s}
+.sb-obj button span{font-size:.98rem;max-width:32ch;opacity:.25;transition:opacity .3s}
+.sb-obj button:hover b,.sb-obj button:focus-visible b,.sb-obj button.on b{color:var(--red)}
+.sb-obj button:hover span,.sb-obj button:focus-visible span,.sb-obj button.on span{opacity:1}
+.sb-dd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.sb-dd>*{min-width:0}
+.sb-dd svg{width:100%;height:auto;overflow:visible}
+.sb-dd svg .dz{cursor:pointer;transition:fill .25s}
+.sb-dd svg text{pointer-events:none;font-family:var(--d);text-transform:uppercase;font-size:30px}
+.sb-dd .info{display:grid;gap:12px;min-height:180px;align-content:start}
+.sb-dd .info b{font:400 clamp(2.2rem,4.4vw,4rem)/.9 var(--d);text-transform:uppercase;color:var(--red)}
+.sb-per{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.sb-per>*{min-width:0}
+.sb-per .card{background:var(--paper);color:var(--ink);padding:clamp(22px,3vw,36px);display:grid;gap:14px}
+.sb-per .card .nm{font:400 clamp(4rem,9vw,8.5rem)/.8 var(--d);text-transform:uppercase;color:var(--red)}
+.sb-per .card .nm sup{font-size:.36em;color:var(--green);vertical-align:top;margin-left:.1em}
+.sb-per .card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}
+.sb-per .card dt{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding-top:.2em;color:var(--green)}
+.sb-per .card dd{margin:0}
+.sb-per .card .na{background:var(--red);color:var(--paper);padding:12px 14px;font-weight:700}
+
+/* revista */
+.sb-rev .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.sb-rev .grid>*{min-width:0}
+.sb-book{perspective:1600px;display:grid;place-items:center;padding:30px 0;cursor:grab;touch-action:pan-y;user-select:none}
+.sb-book:active{cursor:grabbing}
+.sb-book .bk{position:relative;width:min(340px,70vw);aspect-ratio:1040/1452;transform-style:preserve-3d;transform:rotateY(-28deg) rotateX(4deg)}
+.sb-book .fc,.sb-book .bc,.sb-book .sp{position:absolute;backface-visibility:hidden}
+.sb-book .fc,.sb-book .bc{inset:0;background-size:cover;background-position:center;box-shadow:0 30px 60px -24px rgba(26,15,11,.7)}
+.sb-book .fc{transform:translateZ(5px)}
+.sb-book .bc{transform:rotateY(180deg) translateZ(5px)}
+.sb-book .sp{top:0;bottom:0;left:-5px;width:10px;background:var(--red);transform:rotateY(-90deg)}
+.sb-book .hint{margin-top:18px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.sb-spec{display:grid;grid-template-columns:auto 1fr;gap:0 18px;margin:20px 0 0;font-variant-numeric:tabular-nums}
+.sb-spec dt,.sb-spec dd{padding-block:10px;border-bottom:1px solid rgba(253,249,247,.4);margin:0}
+.sb-spec dt{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding-top:14px}
+.sb-spec dd{font-weight:700}
+.sb-rev .price{font:400 clamp(3.4rem,7vw,6.5rem)/.85 var(--d);color:var(--red);margin-top:22px}
+.sb-rev .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+/* protótipos */
+.sb-proto .view{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--ink)}
+.sb-proto .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .6s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.sb-proto .view img.on{opacity:1;transform:none}
+.sb-proto .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;border-top:2px solid var(--ink)}
+.sb-proto .steps button{all:unset;box-sizing:border-box;cursor:pointer;padding:16px 16px 18px 0;display:grid;gap:8px;align-content:start;position:relative}
+.sb-proto .steps button::before{content:"";position:absolute;left:0;top:-2px;height:4px;width:0;background:var(--red);transition:width .4s}
+.sb-proto .steps button[aria-selected="true"]::before{width:100%}
+.sb-proto .steps b{font:400 clamp(1.6rem,3vw,2.8rem)/.9 var(--d);text-transform:uppercase}
+.sb-proto .steps button[aria-selected="true"] b{color:var(--red)}
+.sb-proto .steps span{font-size:.95rem;max-width:34ch}
+
+/* fim */
+.sb-end{text-align:center}
+.sb-end .h{font-size:clamp(3.2rem,10vw,10rem);color:var(--green)}
+.sb-end .h span{display:block;color:var(--paper)}
+.sb-end .who{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px 36px;margin-top:clamp(28px,4vw,48px);text-align:left}
+.sb-end .who img{width:120px;aspect-ratio:560/860;object-fit:cover;transform:rotate(-3deg);box-shadow:0 18px 36px -18px rgba(26,15,11,.7)}
+.sb-end .who p{max-width:52ch;font-size:.95rem}
+.sb-end .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(28px,4vw,44px)}
+.sb-end .ia{max-width:64ch;margin:22px auto 0;font-size:.8rem;opacity:.85}
+
+@media (max-width:900px){
+  #sobre .head,.sb-mvv .panel,.sb-tom .grid,.sb-logo .lab,.sb-type .grid,.sb-dd,.sb-per,.sb-rev .grid{grid-template-columns:1fr}
+  .sb-hero .row{grid-template-columns:1fr}.sb-hero nav{justify-content:flex-start}
+  .sb-obj{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sb-type .hier,.sb-logo .dont{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sb-pal{height:auto;min-height:0;grid-template-rows:none}
+  .sb-pal .r{flex-direction:column}
+  .sb-pal button{min-height:120px;flex-direction:row;align-items:flex-end}
+  .sb-pal .r1 button{min-height:180px}
+  .sb-pal .nm,.sb-pal .r2 .nm{writing-mode:horizontal-tb;transform:none;font-size:clamp(2.2rem,11vw,3.6rem)}
+  .sb-pal button:hover,.sb-pal button:focus-visible{flex-grow:1!important}
+}
+@media (max-width:560px){
+  .sb-vals,.sb-obj,.sb-proto .steps{grid-template-columns:1fr}
+  .sb-axis{grid-template-columns:5.2rem minmax(0,1fr) 5.2rem}
+  .sb-axis span{font-size:.85rem}
+  .sb-type .tools{grid-template-columns:1fr}
+  .sb-type .rw{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  #sobre *{transition:none!important;animation:none!important}
+}
+/* v3: só o essencial */
+.sb-biglogo{margin:6px 0 0;line-height:0}
+.sb-biglogo svg{display:block;width:min(100%,calc((100svh - 330px) * 1.632));min-width:min(100%,520px);height:auto;fill:var(--green);overflow:visible}
+.sb-hero .sb-biglogo svg{animation:sb-in 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sb-in{from{transform:translateY(8%) rotate(-3deg)}to{transform:none}}
+.sb-logo .ctrl .lbl{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:8px}
+.sb-ver .feat{position:relative;height:clamp(300px,44vw,560px);display:grid;place-items:center;transition:background-color .45s}
+.sb-ver .feat svg{width:min(68%,760px);height:auto}
+.sb-ver .feat use{transition:fill .45s}
+.sb-ver .feat .cap{position:absolute;left:16px;bottom:14px;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;background:rgba(26,15,11,.55);color:var(--paper)}
+.sb-ver .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:8px}
+.sb-ver .tiles button{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:4/3;display:grid;place-items:center;position:relative;color:var(--paper);transition:transform .2s}
+.sb-ver .tiles button:hover{transform:translateY(-3px)}
+.sb-ver .tiles button[aria-selected="true"]{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink)}
+.sb-ver .tiles button:focus-visible{outline:3px solid var(--uva);outline-offset:3px}
+.sb-ver .tiles svg{width:62%;height:auto}
+.sb-ver .tiles span{position:absolute;left:8px;bottom:6px;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.sb-ver .tiles button[style*="#FDF9F7"]{border:1px solid rgba(26,15,11,.2)}
+.sb-mock{padding-bottom:clamp(56px,7vw,96px)}
+.sb-mock .rev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.sb-mock .rev>*{min-width:0}
+.sb-mock .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sb-mock .track{display:flex;gap:clamp(12px,1.5vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(36px,5vw,64px);padding:6px max(var(--pad),env(safe-area-inset-right,0px)) 14px max(var(--pad),env(safe-area-inset-left,0px));scroll-padding-inline:var(--pad);cursor:grab;scrollbar-width:thin;scrollbar-color:var(--paper) transparent}
+.sb-mock .track.drag{cursor:grabbing;scroll-snap-type:none}
+.sb-mock .track figure{flex:0 0 auto;width:min(72vw,760px);margin:0;scroll-snap-align:start;display:grid;gap:10px}
+.sb-mock .track .im{overflow:hidden;aspect-ratio:16/9;background:var(--red)}
+.sb-mock .track img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none;user-select:none}
+.sb-mock .track figure:hover img{transform:scale(1.04)}
+.sb-mock .track figcaption{font:400 1.3rem/1 var(--d);text-transform:uppercase}
+.sb-lb{position:fixed;inset:0;z-index:300;background:rgba(26,15,11,.94);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 60px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(16px,env(safe-area-inset-left,0px))}
+.sb-lb img{max-width:min(1500px,100%);max-height:100%;width:auto;height:auto}
+.sb-lb .x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(16px,env(safe-area-inset-right,0px));font:400 1.1rem/1 var(--d);text-transform:uppercase;background:var(--paper);color:var(--red);border:0;padding:10px 16px 7px;cursor:pointer}
+.sb-end{text-align:left}
+.sb-end .sb-biglogo svg{width:100%;max-width:none;min-width:0;fill:var(--green)}
+.sb-end .hash{margin-top:18px;font-weight:300;font-size:clamp(1.2rem,2.4vw,2rem);letter-spacing:.08em;text-transform:uppercase}
+.sb-end .acts{justify-content:flex-start}
+.sb-end .cred{max-width:70ch;margin-top:26px;font-size:.88rem;opacity:.9}
+@media (max-width:900px){
+  .sb-ver .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sb-mock .rev{grid-template-columns:1fr}
+  .sb-biglogo svg{min-width:100%}
+}
+/* v4: o projeto */
+.sb-part{padding-block:clamp(28px,4vw,48px);border-top:1px solid rgba(26,15,11,.15)}
+.sb-part .w{display:flex;align-items:baseline;gap:18px}
+.sb-part span{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.sb-part b{font:400 clamp(2.4rem,6vw,5.6rem)/.9 var(--d);text-transform:uppercase}
+.sb-title{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.12em .3em;margin:0 0 clamp(28px,4vw,56px);font-size:clamp(2.4rem,5.6vw,5.8rem);line-height:.88}
+.sb-title .h{font-size:1em}
+.sb-inlogo{flex:0 0 100%;width:min(100%,calc((100svh - 260px) * 1.632),1100px);height:auto;fill:var(--green);margin:.06em 0 .1em}
+.sb-what .sb-title .h{color:var(--paper)}
+.sb-why .sb-title .h{color:var(--paper)}
+.sb-why .sb-inlogo{fill:var(--green)}
+.sb-two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.sb-two>*{min-width:0}
+#sobre .body.big{font-size:clamp(1.05rem,1.45vw,1.3rem);max-width:44ch}
+.sb-name{border-left:4px solid var(--red);padding-left:14px}
+.sb-edit{margin-top:18px;background:var(--paper);color:var(--ink);padding:clamp(20px,2.6vw,32px);min-height:220px}
+.sb-edit .lead{font-weight:700;font-size:1.1rem}
+.sb-edit ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:6px}
+.sb-edit li{font:400 clamp(1.4rem,2.4vw,2.1rem)/1 var(--d);text-transform:uppercase;color:var(--red)}
+.sb-quote{margin:0}
+.sb-quote blockquote{margin:0;font:400 clamp(2.2rem,5.4vw,5.4rem)/.92 var(--d);text-transform:uppercase;color:var(--paper);max-width:17ch}
+.sb-quote figcaption{margin-top:12px;font-size:.85rem;opacity:.9}
+.sb-research{margin-top:clamp(40px,6vw,72px)}
+.sb-rbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;margin-top:14px;background:var(--ink);padding:clamp(20px,2.6vw,32px)}
+.sb-rbox .n{font:400 clamp(2.4rem,4vw,3.6rem)/.85 var(--d);color:var(--green)}
+.sb-rbox p{font-size:clamp(1.05rem,1.5vw,1.35rem);max-width:56ch}
+.sb-why .sb-mani{margin-top:clamp(48px,7vw,96px);font:400 clamp(2rem,4.8vw,4.8rem)/.95 var(--d);text-transform:uppercase;max-width:24ch}
+.sb-why .sb-mani span{opacity:.28;transition:opacity .25s}
+.sb-why .sb-mani span.on{opacity:1}
+.sb-why .sb-mani span.hl.on{color:var(--ink)}
+.sb-geral{margin-top:12px;font-size:clamp(1.5rem,3vw,2.8rem);font-weight:700;line-height:1.12;max-width:34ch}
+.sb-objs .kick{display:block}
+.sb-just{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,64px);margin-top:clamp(48px,7vw,96px)}
+.sb-just>*{min-width:0}
+.sb-just-g{display:grid;gap:8px}
+.sb-just details{border:2px solid var(--paper);padding:0 18px}
+.sb-just details[open]{background:var(--paper);color:var(--ink)}
+.sb-just summary{cursor:pointer;list-style:none;font:400 clamp(1.6rem,3vw,2.6rem)/1 var(--d);text-transform:uppercase;padding:14px 0 10px;display:flex;justify-content:space-between}
+.sb-just summary::-webkit-details-marker{display:none}
+.sb-just summary::after{content:"+"}
+.sb-just details[open] summary{color:var(--red)}
+.sb-just details[open] summary::after{content:"−"}
+.sb-just details p{padding-bottom:18px;max-width:60ch}
+.sb-mkt{margin-top:clamp(32px,4vw,52px);max-width:70ch;font-size:1.05rem}
+.sb-mkt b{font-family:var(--d);font-weight:400;text-transform:uppercase;color:var(--red);font-size:1.3em}
+.sb-concept{font-size:clamp(3rem,8vw,8.4rem);color:var(--green);margin-top:14px}
+.sb-concept .peq{font-size:.24em;color:var(--paper);display:inline-block;vertical-align:baseline;cursor:default;transition:font-size .6s cubic-bezier(.2,.7,.2,1)}
+.sb-concept .peq:hover,.sb-concept .peq:focus-visible,.sb-concept .peq.grow{font-size:1em}
+.sb-attr{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(28px,4vw,44px)}
+.sb-attr button{all:unset;cursor:pointer;font:400 clamp(1.1rem,1.8vw,1.6rem)/1 var(--d);text-transform:uppercase;border:2px solid var(--paper);padding:10px 14px 7px}
+.sb-attr button[aria-selected="true"],.sb-attr button:hover{background:var(--paper);color:var(--red)}
+.sb-attr button:focus-visible{outline:3px solid var(--uva);outline-offset:3px}
+.sb-attr-d{margin-top:16px;font-size:clamp(1.05rem,1.5vw,1.3rem);font-weight:700;max-width:50ch;min-height:2.6em}
+.sb-words{margin-top:clamp(32px,4vw,52px);font-weight:300;letter-spacing:.08em;text-transform:uppercase;font-size:.9rem;opacity:.9}
+.sb-deliv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:clamp(36px,5vw,64px)}
+.sb-deliv>div{border-top:2px solid var(--paper);padding-top:12px;display:grid;gap:8px;align-content:start;min-width:0}
+.sb-deliv b{font:400 clamp(1.5rem,2.4vw,2.2rem)/.95 var(--d);text-transform:uppercase;color:var(--green)}
+@media (max-width:900px){
+  .sb-two,.sb-just{grid-template-columns:1fr}
+  .sb-deliv{grid-template-columns:1fr}
+}
+/* v5: direção de arte */
+#sobre .h{line-height:1.02}
+#sobre .h2{line-height:1}
+.sb-part b{line-height:1}
+.sb-what{background:var(--ink)}
+.sb-what-hero{position:relative;min-height:calc(100svh - var(--hh));display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
+.sb-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 45%}
+.sb-what-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,15,11,.88) 0%,rgba(26,15,11,.62) 34%,rgba(26,15,11,0) 62%),linear-gradient(0deg,rgba(26,15,11,.75) 0%,rgba(26,15,11,0) 40%)}
+.sb-what-in{position:relative;z-index:1;width:100%;padding-block:clamp(56px,9vw,120px)}
+.sb-ttl{display:flex;flex-direction:column;align-items:flex-start;gap:.12em;margin:0}
+.sb-ttl .h{font-size:clamp(2rem,4vw,4rem);color:var(--paper)}
+.sb-mid-logo{width:clamp(260px,36vw,600px);height:auto;fill:var(--green);display:block}
+.sb-lede{max-width:32ch;margin-top:clamp(18px,2.4vw,30px);font-size:clamp(1.1rem,1.6vw,1.45rem);font-weight:700;line-height:1.3}
+.sb-what-body{padding-top:clamp(56px,7vw,100px)}
+.sb-ttl.why{flex-direction:row;flex-wrap:wrap;align-items:flex-end;column-gap:.32em;row-gap:.2em;font-size:clamp(2.2rem,5vw,5rem)}
+.sb-ttl.why .h{font-size:1em}
+.sb-ttl.why .sb-mid-logo{width:auto;height:1.55em;margin-bottom:-.3em}
+.sb-why-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start;margin-top:clamp(44px,6vw,80px)}
+.sb-why-grid>*{min-width:0}
+.sb-why .sb-quote{margin:0;display:grid;gap:12px;align-content:start}
+.sb-why .sb-quote blockquote{font-size:clamp(2rem,3.9vw,4rem);line-height:1.04;max-width:none}
+.sb-why .sb-research{margin-top:0}
+.sb-why .sb-rbox{grid-template-columns:auto minmax(0,1fr);margin-top:12px}
+.sb-why .sb-rbox p{font-size:1.05rem;line-height:1.5}
+.sb-why .sb-mani{line-height:1.08;margin-top:clamp(56px,8vw,110px);max-width:26ch}
+.sb-why .sb-mani span{opacity:.35}
+.sb-obj button{padding:18px 18px 24px;transition:background-color .25s}
+.sb-obj button span{opacity:.82!important;line-height:1.45}
+.sb-obj button b{line-height:1}
+.sb-obj button:hover,.sb-obj button:focus-visible,.sb-obj button.on{background:var(--red)}
+.sb-obj button:hover b,.sb-obj button:focus-visible b,.sb-obj button.on b{color:var(--paper)}
+.sb-obj button:hover span,.sb-obj button.on span{opacity:1!important}
+.sb-pers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.sb-pers .per{color:var(--paper);padding:clamp(24px,3vw,44px);display:grid;gap:16px;align-content:start;position:relative;isolation:isolate}
+.sb-pers .per.cria{background:var(--red)}
+.sb-pers .per.valoriza{background:var(--green)}
+.sb-pers header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sb-pers .age{font:400 1.3rem/1 var(--d);text-transform:uppercase}
+.sb-pers h3.h{font-size:clamp(4.2rem,9vw,8.5rem);line-height:.95;color:var(--paper)}
+.sb-pers .role{font-weight:700;font-size:1.15rem}
+.sb-pers dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:6px 0 0;padding-top:16px;border-top:1px solid rgba(253,249,247,.5)}
+.sb-pers dt{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding-top:.25em}
+.sb-pers dd{margin:0;line-height:1.45}
+.sb-pers .na{background:var(--ink);color:var(--paper);padding:14px 16px;font-weight:700;margin-top:6px}
+.sb-pal2{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:minmax(280px,48vh) minmax(220px,34vh);gap:10px}
+.sb-pal2 .c{all:unset;box-sizing:border-box;cursor:pointer;position:relative;isolation:isolate;overflow:hidden;padding:clamp(16px,1.8vw,26px);display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.sb-pal2 .c::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .05 0 0 0 10 -6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sb-pal2 .c:hover{transform:translateY(-6px)}
+.sb-pal2 .c:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.sb-pal2 .c:nth-child(1){grid-column:span 3}
+.sb-pal2 .c:nth-child(2){grid-column:span 2}
+.sb-pal2 .nm{font:400 clamp(1.8rem,3vw,3.2rem)/1 var(--d);text-transform:uppercase}
+.sb-pal2 .big .nm{font-size:clamp(3rem,7vw,7.5rem)}
+.sb-pal2 .v{display:grid;gap:3px;font-size:.8rem;line-height:1.3;font-variant-numeric:tabular-nums}
+.sb-pal2 .v b{font:400 1.4rem/1 var(--d);margin-bottom:4px}
+.sb-pal2 .lt{color:var(--ink)} .sb-pal2 .dk{color:var(--paper)}
+.sb-cores .sb-pal-cap{padding-block:16px 0;opacity:.85}
+@media (max-width:900px){
+  .sb-why-grid,.sb-pers{grid-template-columns:1fr}
+  .sb-pal2{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
+  .sb-pal2 .c{min-height:150px}
+  .sb-pal2 .c:nth-child(1),.sb-pal2 .c:nth-child(2){grid-column:span 2;min-height:200px}
+  .sb-what-hero{min-height:calc(88svh - var(--hh))}
+  .sb-what-hero::after{background:linear-gradient(0deg,rgba(26,15,11,.92) 0%,rgba(26,15,11,.55) 55%,rgba(26,15,11,.1) 100%)}
+}
+/* v6: objetivos com cor */
+.sb-geral em{font-style:normal;color:var(--green)}
+.sb-objs .sb-obj{border-top:0;gap:10px}
+.sb-objs .sb-obj button{border-bottom:0;min-height:230px;padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;justify-content:space-between;gap:16px;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.sb-objs .sb-obj button span{opacity:1!important;font-size:1rem;max-width:30ch}
+.sb-objs .sb-obj button:nth-child(1){background:var(--red);color:var(--paper)}
+.sb-objs .sb-obj button:nth-child(2){background:var(--green);color:var(--paper)}
+.sb-objs .sb-obj button:nth-child(3){background:var(--uva);color:var(--ink)}
+.sb-objs .sb-obj button:nth-child(4){background:var(--man);color:var(--ink)}
+.sb-objs .sb-obj button:nth-child(5){background:var(--onz);color:var(--ink)}
+.sb-objs .sb-obj button:nth-child(6){background:var(--paper);color:var(--ink)}
+.sb-objs .sb-obj button b,.sb-objs .sb-obj button:hover b,.sb-objs .sb-obj button.on b,.sb-objs .sb-obj button:focus-visible b{color:inherit}
+.sb-objs .sb-obj button:hover,.sb-objs .sb-obj button:focus-visible,.sb-objs .sb-obj button.on{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 18px 36px -18px rgba(0,0,0,.7)}
+.sb-objs .sb-obj button:nth-child(1):hover,.sb-objs .sb-obj button:nth-child(1).on{background:var(--red)}
+.sb-objs .sb-obj button:nth-child(2):hover,.sb-objs .sb-obj button:nth-child(2).on{background:var(--green)}
+.sb-objs .sb-obj button:nth-child(3):hover,.sb-objs .sb-obj button:nth-child(3).on{background:var(--uva)}
+.sb-objs .sb-obj button:nth-child(4):hover,.sb-objs .sb-obj button:nth-child(4).on{background:var(--man)}
+.sb-objs .sb-obj button:nth-child(5):hover,.sb-objs .sb-obj button:nth-child(5).on{background:var(--onz)}
+.sb-objs .sb-obj button:nth-child(6):hover,.sb-objs .sb-obj button:nth-child(6).on{background:var(--paper)}
+/* v7: sem preto, só as cores do site */
+.sb-what-body{background:var(--green)}
+.sb-objs .sb-geral{color:var(--ink)}
+.sb-objs .sb-geral em{color:var(--red)}
+.sb-objs .sb-obj button:nth-child(6),.sb-objs .sb-obj button:nth-child(6):hover,.sb-objs .sb-obj button:nth-child(6).on{background:var(--bas);color:var(--paper)}
+.sb-objs .sb-just details{border-color:var(--ink)}
+.sb-objs .sb-just details[open]{background:var(--red);color:var(--paper)}
+.sb-objs .sb-just details[open] summary{color:var(--paper)}
+.sb-logo .ctrl{background:var(--green);color:var(--paper)}
+.sb-logo .ctrl .chip{color:var(--paper);border-color:var(--paper)}
+.sb-logo .ctrl .chip[aria-pressed="true"],.sb-logo .ctrl .chip:hover{background:var(--paper);color:var(--green);border-color:var(--paper)}
+.sb-logo .ctrl input[type=range]{accent-color:var(--paper)}
+.sb-logo .dont .bx{border:1px solid rgba(26,15,11,.18)}
+.sb-ver .body{color:var(--paper)}
+.sb-cores #sb-cores-h{color:var(--red)!important}
+.sb-cores .sb-pal2 .c:nth-child(7){box-shadow:inset 0 0 0 1px rgba(26,15,11,.12)}
+.sb-mock .h2{color:var(--red)!important}
+.sb-mock .sb-spec dt{color:var(--paper)}
+.sb-mock .track .im{background:var(--red)}
+.sb-mock .track figcaption{color:var(--paper)}
+.sb-mock .sb-book .sp{background:var(--paper)}
+/* v8: revista reorganizada + animações */
+.sb-rev2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:stretch}
+.sb-rev2>*{min-width:0}
+.sb-rev2 .sb-book{background:var(--red);padding:clamp(36px,5vw,72px) 20px;min-height:clamp(440px,46vw,640px);position:relative;isolation:isolate;overflow:hidden}
+.sb-rev2 .sb-book::before{content:"";position:absolute;inset:auto -10% -30% -10%;height:60%;background:radial-gradient(closest-side,rgba(26,15,11,.35),transparent);z-index:-1}
+.sb-rev2 .sb-book .bk{width:min(300px,62%)}
+.sb-rev2 .hint{color:var(--paper)}
+.sb-rev2 .info{display:flex;flex-direction:column;justify-content:center;gap:16px}
+.sb-rev2 .info .h{font-size:clamp(3.4rem,7vw,7rem);color:var(--red);line-height:1}
+.sb-rev2 .lede{font-size:clamp(1.05rem,1.4vw,1.25rem);font-weight:700;max-width:34ch}
+.sb-rev2 .prices{display:flex;gap:clamp(20px,3vw,44px);margin-top:6px}
+.sb-rev2 .prices small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.sb-rev2 .prices b{display:block;font:400 clamp(2.4rem,4.4vw,4rem)/1 var(--d);color:var(--paper)}
+.sb-rev2 .prices div:first-child b{color:var(--red)}
+.sb-rev2 .sb-spec{margin-top:4px}
+.sb-rev2 .acts{margin-top:6px}
+.sb-where{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-top:clamp(56px,7vw,96px)}
+.sb-where .h{font-size:clamp(2.2rem,4.4vw,4rem);color:var(--red)}
+.sb-where p{font-size:1rem}
+.sb-mock .track{margin-top:20px}
+@media (max-width:900px){.sb-rev2{grid-template-columns:1fr}.sb-rev2 .sb-book{min-height:420px}}
+
+/* animações de entrada (só quando o JS liga) */
+#sobre.anim [data-rv]{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+#sobre.anim [data-rv]:not(.rv-in){opacity:0;transform:translateY(44px)}
+#sobre.anim [data-rv="l"]:not(.rv-in){transform:translateX(-60px)}
+#sobre.anim [data-rv="r"]:not(.rv-in){transform:translateX(60px)}
+#sobre.anim [data-rv="s"]:not(.rv-in){transform:scale(.92)}
+#sobre.anim .sb-part b{display:inline-block}
+.sb-photo{will-change:transform}
+.sb-marq{overflow:hidden;white-space:nowrap;background:var(--red);color:var(--paper);padding-block:14px 10px;border-block:2px solid var(--ink)}
+.sb-marq span{display:inline-block;font:400 clamp(1.6rem,3vw,2.6rem)/1 var(--d);text-transform:uppercase;padding-right:1.2em;animation:sb-marq 26s linear infinite}
+.sb-marq span i{font-style:normal;color:var(--green)}
+@keyframes sb-marq{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){#sobre.anim [data-rv]{opacity:1!important;transform:none!important}.sb-marq span{animation:none}}
+</style>
+
 </head>
 <body>
 
 <header id="hdr" class="top">
   <a class="brand" href="#topo" aria-label="pitico — início"><svg class="logo-img" viewBox="0 0 981.81 601.57" role="img" aria-label="pitico"><path d="M95.9,498.29v91.21L0,601.57V128.09c22.13-4.69,40.91-6.71,60.36-6.71,81.15,0,153.58,44.26,153.58,186.44,0,124.74-54.32,174.37-118.03,190.46ZM137.56,311.18c0-57.67-14.96-103.95-47.02-125.41v250.15c28.85-22.8,47.02-66.39,47.02-124.74Z"/><path d="M216.61,54.99c0-31.52,23.47-54.99,54.32-54.99s53.65,23.47,53.65,54.99-23.48,54.99-53.65,54.99-54.32-23.47-54.32-54.99ZM223.32,126.08h95.9v370.19h-95.9V126.08Z"/><path d="M424.51,500.97c-44.26,0-80.47-28.17-80.47-97.25v-184.43h-30.18L439.26,29.51v96.57h59.02l-12.74,93.22h-46.28v162.3c0,18.11,8.72,26.16,22.13,26.16,8.72,0,18.11-3.35,27.5-10.06l-6.7,89.87c-17.44,10.73-39.57,13.41-57.68,13.41Z"/><path d="M495.59,54.99c0-31.52,23.47-54.99,54.32-54.99s53.65,23.47,53.65,54.99-23.48,54.99-53.65,54.99-54.32-23.47-54.32-54.99ZM502.3,126.08h95.9v370.19h-95.9V126.08Z"/><path d="M606.91,314.53c0-126.75,40.91-193.15,117.36-193.15,12.07,0,26.15,3.35,35.54,7.38l8.72,91.88c-8.05-4.7-14.08-6.71-22.8-6.71-26.15,0-40.24,32.19-40.24,94.56,0,66.39,14.08,99.93,40.91,99.93,7.38,0,14.08-2.01,22.13-6.04l-8.72,87.85c-10.73,6.71-28.84,10.73-43.59,10.73-71.09,0-109.31-64.38-109.31-186.44Z"/><path d="M763.18,311.18c0-116.69,45.61-189.79,111.33-189.79s107.3,73.77,107.3,189.79-44.93,189.79-110.66,189.79-107.97-73.77-107.97-189.79ZM893.63,311.18c0-52.98-5.62-89.86-21.57-126.08-15.94,36.21-21.56,73.1-21.56,126.08s5.62,89.87,21.56,126.08c15.94-36.21,21.57-73.77,21.57-126.08Z"/></svg></a>
   <nav id="nav" aria-label="Principal">
+    <a href="#sobre">Sobre</a>
     <a href="#revista">Revista</a>
     <a href="#manifesto">Manifesto</a>
     <a href="#brandbook">Brandbook</a>
@@ -561,6 +1051,388 @@ header nav .nav-profile{color:var(--paper);border-bottom:1px solid currentColor;
 </main>
 
 <!-- LOJA -->
+<main id="sobre" hidden aria-labelledby="sb-h">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="sb-logo" viewBox="0 0 981.81 601.57"><path d="M95.9,498.29v91.21L0,601.57V128.09c22.13-4.69,40.91-6.71,60.36-6.71,81.15,0,153.58,44.26,153.58,186.44,0,124.74-54.32,174.37-118.03,190.46ZM137.56,311.18c0-57.67-14.96-103.95-47.02-125.41v250.15c28.85-22.8,47.02-66.39,47.02-124.74Z"/><path d="M216.61,54.99c0-31.52,23.47-54.99,54.32-54.99s53.65,23.47,53.65,54.99-23.48,54.99-53.65,54.99-54.32-23.47-54.32-54.99ZM223.32,126.08h95.9v370.19h-95.9V126.08Z"/><path d="M424.51,500.97c-44.26,0-80.47-28.17-80.47-97.25v-184.43h-30.18L439.26,29.51v96.57h59.02l-12.74,93.22h-46.28v162.3c0,18.11,8.72,26.16,22.13,26.16,8.72,0,18.11-3.35,27.5-10.06l-6.7,89.87c-17.44,10.73-39.57,13.41-57.68,13.41Z"/><path d="M495.59,54.99c0-31.52,23.47-54.99,54.32-54.99s53.65,23.47,53.65,54.99-23.48,54.99-53.65,54.99-54.32-23.47-54.32-54.99ZM502.3,126.08h95.9v370.19h-95.9V126.08Z"/><path d="M606.91,314.53c0-126.75,40.91-193.15,117.36-193.15,12.07,0,26.15,3.35,35.54,7.38l8.72,91.88c-8.05-4.7-14.08-6.71-22.8-6.71-26.15,0-40.24,32.19-40.24,94.56,0,66.39,14.08,99.93,40.91,99.93,7.38,0,14.08-2.01,22.13-6.04l-8.72,87.85c-10.73,6.71-28.84,10.73-43.59,10.73-71.09,0-109.31-64.38-109.31-186.44Z"/><path id="sb-o" d="M763.18,311.18c0-116.69,45.61-189.79,111.33-189.79s107.3,73.77,107.3,189.79-44.93,189.79-110.66,189.79-107.97-73.77-107.97-189.79ZM893.63,311.18c0-52.98-5.62-89.86-21.57-126.08-15.94,36.21-21.56,73.1-21.56,126.08s5.62,89.87,21.56,126.08c15.94-36.21,21.57-73.77,21.57-126.08Z"/></symbol>
+  <pattern id="sb-grid" width="49.09" height="49.09" patternUnits="userSpaceOnUse"><path d="M49.09 0H0V49.09" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/></pattern>
+</defs></svg>
+
+<!-- abertura: o logo grande -->
+<section class="sb-hero u grain" id="sobre-topo">
+  <div class="w">
+    <span class="kick">Sobre a</span>
+    <h1 id="sb-h" tabindex="-1" class="sb-biglogo"><svg viewBox="0 0 981.81 601.57" role="img" aria-label="pitico"><use href="#sb-logo"/></svg></h1>
+    <div class="row">
+      <p>Revista independente feita por e pra criativos brasileiros. Todo criativo tem um começo, e esse começo merece espaço. Aqui está o projeto inteiro: por que ele existe, como foi feito, a marca e a revista.</p>
+      <nav aria-label="Nesta página">
+        <a href="#sobre-o-que-e">O que é</a><a href="#sobre-por-que">Por que existe</a><a href="#sobre-objetivos">Objetivos</a><a href="#sobre-processo">Processo</a><a href="#sobre-publico">Público</a><a href="#sobre-conceito">Conceito</a><a href="#sobre-logo">Logo</a><a href="#sobre-versoes">Versões</a><a href="#sobre-cores">Cores</a><a href="#sobre-tipo">Tipografia</a><a href="#sobre-mockups">Revista</a><a href="#sobre-prototipos">Protótipos</a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PARTE 1 · O PROJETO ═══ -->
+<div class="sb-part pp"><div class="w"><span>Parte 1</span><b>O projeto</b></div></div>
+
+<section class="sb-what" id="sobre-o-que-e">
+  <div class="sb-what-hero">
+    <img class="sb-photo" id="sb-photo" alt="Homem de terno e óculos escuros com a revista PITICO na mão, num campo com uma poltrona em chamas e um morro ao fundo">
+    <div class="w sb-what-in">
+      <h2 class="sb-ttl"><span class="h">O que é a</span><svg class="sb-mid-logo" viewBox="0 0 981.81 601.57" role="img" aria-label="pitico"><use href="#sb-logo"/></svg></h2>
+      <p class="sb-lede">Uma revista editorial independente que parte do design pra conversar com diferentes áreas da criatividade brasileira.</p>
+    </div>
+  </div>
+  <div class="sec o sb-what-body">
+    <div class="w sb-two">
+      <div class="body big">
+        <p>As páginas trazem trabalhos, histórias, processos e experiências de quem vive de criar no Brasil. Com abordagem autoral e atemporal, a revista transita entre cultura, mercado, cotidiano e experimentação, e aproxima quem está construindo seu espaço de quem já faz parte do cenário.</p>
+        <p class="sb-name">O nome vem do carinho de chamar alguém de "pitico": acompanhar uma trajetória desde cedo e torcer pra ela crescer.</p>
+      </div>
+      <div>
+        <span class="kick">As editorias · toque em cada uma</span>
+        <div class="chips sb-edit-tabs" role="tablist" aria-label="Editorias" style="margin-top:12px">
+          <button class="chip" role="tab" aria-selected="true" data-e="0">01 Pensar</button>
+          <button class="chip" role="tab" aria-selected="false" data-e="1">02 Correr</button>
+          <button class="chip" role="tab" aria-selected="false" data-e="2">03 Criar</button>
+          <button class="chip" role="tab" aria-selected="false" data-e="3">04 Brisar</button>
+        </div>
+        <div class="sb-edit" aria-live="polite">
+          <p class="lead" id="sb-edit-d">Reflexão sobre o mercado, a tecnologia e o lugar de quem cria.</p>
+          <ul id="sb-edit-l"><li>E se a bolha da IA estourar</li><li>O diploma não salva o briefing</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec u sb-why grain" id="sobre-por-que">
+  <div class="w">
+    <h2 class="sb-ttl why"><span class="h">Por que a</span><svg class="sb-mid-logo" viewBox="0 0 981.81 601.57" role="img" aria-label="pitico"><use href="#sb-logo"/></svg><span class="h">precisa existir?</span></h2>
+    <div class="sb-why-grid">
+      <figure class="sb-quote">
+        <span class="kick">O ponto de partida</span>
+        <blockquote>"Por que vou te pagar se posso fazer com o ChatGPT?"</blockquote>
+        <figcaption>Manchete do G1 sobre freelancers e IA, março de 2026</figcaption>
+      </figure>
+      <div class="sb-research">
+        <span class="kick">Levantamento teórico</span>
+        <div class="chips" role="tablist" aria-label="Levantamento teórico" style="margin-top:12px">
+          <button class="chip" role="tab" aria-selected="true" data-r="0">Investigado</button>
+          <button class="chip" role="tab" aria-selected="false" data-r="1">Identificado</button>
+          <button class="chip" role="tab" aria-selected="false" data-r="2">Impacto</button>
+        </div>
+        <div class="sb-rbox" aria-live="polite">
+          <span class="n" id="sb-r-n">1/3</span>
+          <p id="sb-r-p">As transformações do design diante das mudanças tecnológicas: Inteligência Artificial generativa, criatividade, mercado e valorização profissional.</p>
+        </div>
+      </div>
+    </div>
+    <p class="sb-mani" id="sb-mani-txt">Tem muito trampo bom que ninguém viu. A gente acredita em quem está no corre, em quem estuda, testa, refaz e tenta de novo. Reconhecer isso é o básico.</p>
+  </div>
+</section>
+
+
+<section class="sec pp sb-objs" id="sobre-objetivos">
+  <div class="w">
+    <span class="kick">Objetivo geral</span>
+    <p class="sb-geral">Criar uma publicação editorial independente que valorize e dê visibilidade à <em>produção criativa brasileira</em>, reunindo profissionais, projetos, experiências e reflexões sobre o cotidiano das áreas criativas.</p>
+    <span class="kick" style="margin-top:clamp(40px,6vw,72px)">Objetivos específicos</span>
+    <div class="sb-obj" style="margin-top:14px">
+      <button type="button"><b>Dar espaço</b><span>Ampliar a visibilidade de designers, fotógrafos, ilustradores, profissionais do audiovisual e outros talentos brasileiros.</span></button>
+      <button type="button"><b>Conectar</b><span>Aproximar profissionais em diferentes momentos da carreira, estimulando trocas de experiência e referência.</span></button>
+      <button type="button"><b>Compartilhar</b><span>Registrar histórias, processos, desafios e aprendizados do cotidiano de quem trabalha com criatividade.</span></button>
+      <button type="button"><b>Refletir</b><span>Promover discussões sobre mercado, cultura, tecnologia e as transformações das profissões criativas.</span></button>
+      <button type="button"><b>Experimentar</b><span>Explorar o design editorial por meio da tipografia, fotografia, ilustração e composição.</span></button>
+      <button type="button"><b>Valorizar</b><span>Evidenciar o design como área de atuação profissional e seu papel estratégico na indústria criativa.</span></button>
+    </div>
+    <div class="sb-just">
+      <div><span class="kick">Justificativas</span><p class="body" style="margin-top:10px">Três dimensões que se completam e orientam o projeto.</p></div>
+      <div class="sb-just-g">
+        <details open><summary>Social</summary><p>Ampliar a visibilidade de designers, fotógrafos, ilustradores, profissionais do audiovisual e outros talentos da produção criativa brasileira.</p></details>
+        <details><summary>Acadêmica</summary><p>Explorar o design editorial como espaço de pesquisa, experimentação e troca de conhecimento entre áreas criativas.</p></details>
+        <details><summary>Tecnológica</summary><p>Refletir sobre como novas tecnologias transformam os processos, as ferramentas e a valorização do trabalho criativo.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec o sb-proc" id="sobre-processo">
+  <div class="w">
+    <div class="head">
+      <h2 class="h h2" style="color:var(--red)">Como foi<br>feito</h2>
+      <p class="body">O projeto seguiu o duplo diamante pra investigar o problema, entender o público, posicionar a revista e orientar as decisões do produto. Clica em cada etapa.</p>
+    </div>
+    <div class="sb-dd">
+      <svg viewBox="0 0 1200 260" role="group" aria-label="Duplo diamante, clique em cada etapa">
+        <polygon class="dz" data-i="0" points="10,130 310,15 310,245" fill="#D94A22" tabindex="0" role="button" aria-label="Descobrir"/>
+        <polygon class="dz" data-i="1" points="310,15 610,130 310,245" fill="#1a0f0b" tabindex="0" role="button" aria-label="Definir"/>
+        <polygon class="dz" data-i="2" points="610,130 910,15 910,245" fill="#1a0f0b" tabindex="0" role="button" aria-label="Desenvolver"/>
+        <polygon class="dz" data-i="3" points="910,15 1190,130 910,245" fill="#1a0f0b" tabindex="0" role="button" aria-label="Entregar"/>
+        <text x="190" y="140" text-anchor="middle" fill="#FDF9F7">Descobrir</text>
+        <text x="430" y="140" text-anchor="middle" fill="#FDF9F7">Definir</text>
+        <text x="790" y="140" text-anchor="middle" fill="#FDF9F7">Desenvolver</text>
+        <text x="1020" y="140" text-anchor="middle" fill="#FDF9F7">Entregar</text>
+      </svg>
+      <div class="info" aria-live="polite"><span class="kick">Etapa <span id="sb-dd-n">1</span> de 4</span><b id="sb-dd-t">Descobrir</b><p id="sb-dd-p" class="body">Pesquisa sobre IA generativa, desvalorização profissional, mercado criativo, história e transformações do design.</p></div>
+    </div>
+    <p class="sb-mkt"><b>Mercado.</b> A revista entra no mercado editorial independente e cultural brasileiro, com o design no centro e diálogo com fotografia, ilustração, audiovisual e outras áreas criativas.</p>
+  </div>
+</section>
+
+<section class="sec pp sb-pub" id="sobre-publico">
+  <div class="w">
+    <div class="head">
+      <h2 class="h h2" style="color:var(--red)">Pra quem<br>é a revista</h2>
+      <p class="body">A comunidade criativa brasileira, com o design como eixo principal e espaço pra fotografia, ilustração, audiovisual e direção de arte. Dois perfis guiam as decisões.</p>
+    </div>
+    <div class="sb-pers">
+      <article class="per cria">
+        <header><span class="kick">Quem cria</span><span class="age">24 anos</span></header>
+        <h3 class="h">Júlia</h3>
+        <p class="role">Estudante de design e freelancer</p>
+        <dl>
+          <dt>Momento</dt><dd>Formação ou início de carreira</dd>
+          <dt>Busca</dt><dd>Visibilidade, repertório, identificação e conexão com outros criativos</dd>
+          <dt>Dor</dt><dd>Dificuldade em ganhar espaço e ter o trabalho valorizado</dd>
+        </dl>
+        <p class="na">Quer se reconhecer, aprender e ser vista.</p>
+      </article>
+      <article class="per valoriza">
+        <header><span class="kick">Quem valoriza</span><span class="age">34 anos</span></header>
+        <h3 class="h">André</h3>
+        <p class="role">Diretor de arte</p>
+        <dl>
+          <dt>Perfil</dt><dd>25 a 45 anos, maior poder aquisitivo e interesse pela cultura brasileira</dd>
+          <dt>Busca</dt><dd>Novos talentos, projetos autorais e referências fora do óbvio</dd>
+          <dt>Hábitos</dt><dd>Frequenta exposições, feiras e o SESC, valoriza impresso e iniciativas independentes</dd>
+        </dl>
+        <p class="na">Quer descobrir e apoiar a produção criativa brasileira.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec u sb-conc grain" id="sobre-conceito">
+  <div class="w">
+    <span class="kick">Conceito criativo</span>
+    <h2 class="h sb-concept">Dar espaço<br>a quem ainda<br>aparece <span class="peq" id="sb-peq" tabindex="0">pequeno.</span></h2>
+    <p class="body" style="margin-top:22px">Estar começando não diminui o valor de um trabalho criativo. Daí vem uma linguagem próxima e provocativa, com estrutura organizada que abre espaço pra experimentação.</p>
+    <div class="sb-attr" role="tablist" aria-label="Atributos">
+      <button role="tab" aria-selected="true" data-a="Cria identificação com quem está começando e reconhece suas experiências.">Acolhedora</button>
+      <button role="tab" aria-selected="false" data-a="Questiona a desvalorização do design e as relações do mercado criativo.">Crítica</button>
+      <button role="tab" aria-selected="false" data-a="Valoriza as escolhas, os processos e a identidade de cada criativo.">Autoral</button>
+      <button role="tab" aria-selected="false" data-a="Abre espaço pra trabalhos e relatos da comunidade.">Colaborativa</button>
+      <button role="tab" aria-selected="false" data-a="Explora possibilidades visuais com atenção à estrutura e à leitura.">Experimental</button>
+      <button role="tab" aria-selected="false" data-a="Usa humor e linguagem direta pra discutir a profissão.">Irreverente</button>
+    </div>
+    <p class="sb-attr-d" id="sb-attr-d" aria-live="polite">Cria identificação com quem está começando e reconhece suas experiências.</p>
+    <p class="sb-words">Pertencimento · Experimentação · Processo · Visibilidade · Troca · Repertório · Brasilidade · Autoria</p>
+  </div>
+</section>
+
+<!-- ═══ PARTE 2 · A MARCA ═══ -->
+<div class="sb-marq" aria-hidden="true"><span>Faz do seu jeito <i>✦</i> Dar espaço a quem cria <i>✦</i> Tem muito trampo bom que ninguém viu <i>✦</i> </span><span>Faz do seu jeito <i>✦</i> Dar espaço a quem cria <i>✦</i> Tem muito trampo bom que ninguém viu <i>✦</i> </span></div>
+<div class="sb-part pp"><div class="w"><span>Parte 2</span><b>A marca</b></div></div>
+
+<!-- logo -->
+<section class="sec pp sb-logo" id="sobre-logo">
+  <div class="w">
+    <div class="head">
+      <h2 class="h h2" style="color:var(--red)">Nossa<br>assinatura</h2>
+      <p class="body">O nome carrega o carinho de chamar alguém de "pitico". Liga a malha construtiva e a área de proteção, e encolhe até o limite de redução.</p>
+    </div>
+    <div class="lab">
+      <div class="stage" id="sb-stage">
+        <svg class="lg" id="sb-lg" viewBox="-240 -250 1462 1102" role="img" aria-label="Logotipo pitico" style="color:#FDF9F7">
+          <g class="ov g">
+            <rect x="-240" y="-250" width="1462" height="1102" fill="url(#sb-grid)"/>
+            <g stroke="currentColor" stroke-width="2.5" fill="none" stroke-dasharray="10 8">
+              <line x1="-120" x2="1100" y1="0" y2="0"/><line x1="-120" x2="1100" y1="121.4" y2="121.4"/><line x1="-120" x2="1100" y1="496.3" y2="496.3"/><line x1="-120" x2="1100" y1="601.6" y2="601.6"/>
+            </g>
+            <g fill="currentColor" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="700" font-size="22" letter-spacing="2">
+              <text x="-230" y="-8">TOPO</text><text x="-230" y="114">HASTES</text><text x="-230" y="489">BASE</text><text x="-230" y="594">DESCENDENTE</text>
+              <text x="490" y="-75" text-anchor="middle">1000 PX</text><text x="1150" y="300" transform="rotate(90 1150 300)" text-anchor="middle">612,7 PX</text>
+            </g>
+            <g stroke="currentColor" stroke-width="2.5"><line x1="0" x2="981.8" y1="-60" y2="-60"/><line x1="0" x2="0" y1="-72" y2="-48"/><line x1="981.8" x2="981.8" y1="-72" y2="-48"/><line x1="1120" x2="1120" y1="0" y2="601.6"/><line x1="1108" x2="1132" y1="0" y2="0"/><line x1="1108" x2="1132" y1="601.6" y2="601.6"/></g>
+          </g>
+          <g class="ov p">
+            <rect x="-218.6" y="-218.6" width="1419" height="1038.8" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="14 10"/>
+            <use href="#sb-o" x="-981.8" fill="none" stroke="currentColor" stroke-width="3" opacity=".8"/>
+            <use href="#sb-o" x="218.6" fill="none" stroke="currentColor" stroke-width="3" opacity=".8"/>
+            <text x="490" y="-150" text-anchor="middle" fill="currentColor" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="700" font-size="22" letter-spacing="2">MÓDULO DE PROTEÇÃO = LETRA "O"</text>
+          </g>
+          <use href="#sb-logo" width="981.81" height="601.57" fill="#829E38"/>
+        </svg>
+        <span class="size" id="sb-size">Logo</span>
+      </div>
+      <div class="ctrl">
+        <div><span class="lbl">Mostrar</span><div class="chips"><button class="chip" type="button" aria-pressed="false" id="sb-tg-grid">Malha</button><button class="chip" type="button" aria-pressed="false" id="sb-tg-prot">Proteção</button></div></div>
+        <div><label class="lbl" for="sb-red">Redução</label><input type="range" id="sb-red" min="40" max="100" value="100"><p class="note">Mínimo de 100 px no digital e 15 mm no impresso.</p></div>
+        <p class="note">A malha usa uma grade de 50 × 50 px sobre a marca com 1000 px de largura.</p>
+      </div>
+    </div>
+    <div class="dont">
+      <figure><div class="bx"><svg viewBox="0 0 981.81 601.57" style="transform:rotate(-14deg)"><use href="#sb-logo" fill="#1a0f0b"/></svg></div><figcaption>Não rotacionar</figcaption></figure>
+      <figure><div class="bx"><svg viewBox="0 0 981.81 601.57" preserveAspectRatio="none" style="transform:scaleX(1.45) scaleY(.7)"><use href="#sb-logo" fill="#1a0f0b"/></svg></div><figcaption>Não distorcer</figcaption></figure>
+      <figure><div class="bx"><svg viewBox="0 0 981.81 601.57"><use href="#sb-logo" fill="#2f6fd6"/></svg></div><figcaption>Não alterar cores</figcaption></figure>
+      <figure><div class="bx"><svg viewBox="0 0 981.81 601.57"><use href="#sb-logo" fill="none" stroke="#1a0f0b" stroke-width="10"/></svg></div><figcaption>Não usar contorno</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- versões -->
+<section class="sec o sb-ver" id="sobre-versoes">
+  <div class="w">
+    <div class="head">
+      <h2 class="h h2" style="color:var(--red)">Versões</h2>
+      <p class="body">A versão em cores é a preferencial. As outras atendem fundos e formatos diferentes, sempre com contraste e com o desenho original.</p>
+    </div>
+    <div class="feat" id="sb-feat" style="background:#D64A24">
+      <svg viewBox="0 0 981.81 601.57" role="img" aria-label="Logotipo na versão escolhida"><use href="#sb-logo" id="sb-feat-use" fill="#829E38"/></svg>
+      <span class="cap" id="sb-feat-cap">Verde sobre Urucum · fundo chapado</span>
+    </div>
+    <div class="tiles" role="tablist" aria-label="Versões da marca">
+      <button role="tab" aria-selected="true" data-bg="#D64A24" data-fg="#829E38" data-cap="Verde sobre Urucum · fundo chapado" style="background:#D64A24"><svg viewBox="0 0 981.81 601.57" aria-hidden="true"><use href="#sb-logo" fill="#829E38"/></svg><span>Em cores</span></button>
+      <button role="tab" aria-selected="false" data-bg="#829E38" data-fg="#D64A24" data-cap="Urucum sobre Oliva · fundo chapado" style="background:#829E38"><svg viewBox="0 0 981.81 601.57" aria-hidden="true"><use href="#sb-logo" fill="#D64A24"/></svg><span>Em cores</span></button>
+      <button role="tab" aria-selected="false" data-bg="#1a0f0b" data-fg="#FDF9F7" data-cap="Negativa · branco sobre preto" style="background:#1a0f0b"><svg viewBox="0 0 981.81 601.57" aria-hidden="true"><use href="#sb-logo" fill="#FDF9F7"/></svg><span>Negativa</span></button>
+      <button role="tab" aria-selected="false" data-bg="#FDF9F7" data-fg="#1a0f0b" data-cap="Positiva · preto sobre branco" style="background:#FDF9F7;color:#1a0f0b"><svg viewBox="0 0 981.81 601.57" aria-hidden="true"><use href="#sb-logo" fill="#1a0f0b"/></svg><span>Positiva</span></button>
+      <button role="tab" aria-selected="false" data-bg="#C1C1C1" data-fg="#6B6B70" data-cap="Escala de cinza · Basalto sobre Calcário" style="background:#C1C1C1;color:#1a0f0b"><svg viewBox="0 0 981.81 601.57" aria-hidden="true"><use href="#sb-logo" fill="#6B6B70"/></svg><span>Cinza</span></button>
+      <button role="tab" aria-selected="false" data-bg="#6B6B70" data-fg="#C1C1C1" data-cap="Escala de cinza · Calcário sobre Basalto" style="background:#6B6B70"><svg viewBox="0 0 981.81 601.57" aria-hidden="true"><use href="#sb-logo" fill="#C1C1C1"/></svg><span>Cinza</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- cores -->
+<section class="sec pp sb-cores" id="sobre-cores" aria-labelledby="sb-cores-h">
+  <div class="w">
+    <div class="head">
+      <h2 class="h h2" id="sb-cores-h" style="color:var(--green)">Cores</h2>
+      <p class="body">Urucum e Oliva predominam em fundos, texturas e no logotipo. As secundárias aparecem em detalhes, sempre junto das principais. Os nomes vêm de frutas, flores e pedras do Brasil. Clica numa cor pra copiar o HEX.</p>
+    </div>
+    <div class="sb-pal2">
+      <button type="button" class="c big dk" style="background:#D64A24" data-hex="#D64A24"><span class="nm">Urucum</span><span class="v"><b>#D64A24</b><span>RGB 214 74 36</span><span>CMYK 11 85 100 2</span></span></button>
+      <button type="button" class="c big dk" style="background:#829E38" data-hex="#829E38"><span class="nm">Oliva</span><span class="v"><b>#829E38</b><span>RGB 130 158 56</span><span>CMYK 55 22 100 3</span></span></button>
+      <button type="button" class="c lt" style="background:#F5D94A" data-hex="#F5D94A"><span class="nm">Uvaia</span><span class="v"><b>#F5D94A</b><span>RGB 245 217 74</span><span>CMYK 5 10 83 0</span></span></button>
+      <button type="button" class="c lt" style="background:#C1AEDB" data-hex="#C1AEDB"><span class="nm">Manacá</span><span class="v"><b>#C1AEDB</b><span>RGB 193 174 219</span><span>CMYK 23 31 0 0</span></span></button>
+      <button type="button" class="c lt" style="background:#A8C8E5" data-hex="#A8C8E5"><span class="nm">Onze-horas</span><span class="v"><b>#A8C8E5</b><span>RGB 168 200 229</span><span>CMYK 33 12 2 0</span></span></button>
+      <button type="button" class="c dk" style="background:#6B6B70" data-hex="#6B6B70"><span class="nm">Basalto</span><span class="v"><b>#6B6B70</b><span>RGB 107 107 112</span><span>CMYK 59 51 46 15</span></span></button>
+      <button type="button" class="c lt" style="background:#C1C1C1" data-hex="#C1C1C1"><span class="nm">Calcário</span><span class="v"><b>#C1C1C1</b><span>RGB 193 193 193</span><span>CMYK 23 19 20 0</span></span></button>
+    </div>
+    <div class="sb-pal-cap"><span>Principais · Urucum e Oliva</span><span>Secundárias · Uvaia, Manacá e Onze-horas</span><span>Neutras · Basalto e Calcário</span></div>
+  </div>
+</section>
+
+
+<!-- tipografia -->
+<section class="sec u sb-type grain" id="sobre-tipo">
+  <div class="w">
+    <div class="head">
+      <h2 class="h h2" style="color:var(--green)">Tipografia</h2>
+      <p class="body">Família Helvetica Neue. A Condensed Black tem presença forte nos títulos e os pesos leves deixam a leitura confortável. Escreve aí e vê como fica.</p>
+    </div>
+    <div class="grid">
+      <div><p class="aa" aria-hidden="true">Aa</p><p class="abc">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz 0 1 2 3 4 5 6 7 8 9 ! ? @ # $ % &amp; *</p></div>
+      <div>
+        <div class="tools">
+          <div><label for="sb-type-in">Seu texto</label><input type="text" id="sb-type-in" value="Faz do seu jeito" maxlength="40"></div>
+          <div><label for="sb-type-sz">Tamanho</label><input type="range" id="sb-type-sz" min="20" max="96" value="48"></div>
+        </div>
+        <div class="rows" id="sb-type-rows">
+          <div class="rw"><small>Condensed Black</small><span class="sm" style="font-family:var(--d);text-transform:uppercase">Faz do seu jeito</span></div>
+          <div class="rw"><small>Bold</small><span class="sm" style="font-weight:700">Faz do seu jeito</span></div>
+          <div class="rw"><small>Medium</small><span class="sm" style="font-weight:500">Faz do seu jeito</span></div>
+          <div class="rw"><small>Light</small><span class="sm" style="font-weight:300">Faz do seu jeito</span></div>
+          <div class="rw"><small>Light Italic</small><span class="sm" style="font-weight:300;font-style:italic">Faz do seu jeito</span></div>
+          <div class="rw"><small>Ultra Light</small><span class="sm" style="font-weight:100">Faz do seu jeito</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hier">
+      <div><small>Título · Condensed Black</small><span class="h" style="font-size:2.2rem">Faz do seu jeito</span></div>
+      <div><small>Lead · Condensed Black</small><span class="h" style="font-size:1.25rem;line-height:1">Dar espaço a quem merece espaço</span></div>
+      <div><small>Corpo · caixa alta e baixa</small><span style="font-size:.95rem">Criar exige repertório, tempo e escolha. Tem pesquisa por trás daquela letra.</span></div>
+      <div><small>Hashtag · Light</small><span style="font-weight:300;font-size:1.3rem;letter-spacing:.06em">#FAZDOSEUJEITO</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PARTE 3 · O PRODUTO ═══ -->
+<div class="sb-marq" aria-hidden="true"><span>Faz do seu jeito <i>✦</i> Dar espaço a quem cria <i>✦</i> Tem muito trampo bom que ninguém viu <i>✦</i> </span><span>Faz do seu jeito <i>✦</i> Dar espaço a quem cria <i>✦</i> Tem muito trampo bom que ninguém viu <i>✦</i> </span></div>
+<div class="sb-part pp"><div class="w"><span>Parte 3</span><b>O produto</b></div></div>
+<!-- mockups -->
+<section class="sec o sb-mock" id="sobre-mockups">
+  <div class="w sb-rev2">
+    <div class="sb-book" id="sb-book" aria-label="Revista em 3D, arraste para girar">
+      <div class="bk" id="sb-bk"><div class="sp"></div><div class="fc" id="sb-fc"></div><div class="bc" id="sb-bc"></div></div>
+      <span class="hint">Arraste pra girar</span>
+    </div>
+    <div class="info">
+      <span class="kick">Edição 01 · São Paulo, 2026</span>
+      <h2 class="h">A revista</h2>
+      <p class="lede">76 páginas feitas por e pra criativos brasileiros. O conteúdo completo existe só no papel.</p>
+      <div class="prices">
+        <div><small>Impressa</small><b>R$ 59,90</b></div>
+        <div><small>Digital</small><b>R$ 39,90</b></div>
+      </div>
+      <dl class="sb-spec">
+        <dt>Formato</dt><dd>A4 fechado</dd>
+        <dt>Miolo</dt><dd>Pólen 80 g</dd>
+        <dt>Capa</dt><dd>Couché fosco 250 g, laminação BOPP</dd>
+        <dt>Tiragem</dt><dd>100 exemplares</dd>
+      </dl>
+      <div class="acts"><a class="btn red" href="#revista">Ler a revista</a><a class="btn" href="#comprar">Comprar</a></div>
+    </div>
+  </div>
+  <div class="w sb-deliv"><div><b>Revista impressa</b><p>76 páginas com o conteúdo completo, que existe só no papel.</p></div><div><b>Landing page</b><p>Vitrine com parte do conteúdo e ponto de venda do exemplar físico.</p></div><div><b>Redes sociais</b><p>Extensão da identidade e canal de relacionamento com o público.</p></div></div>
+  <div class="w sb-where"><h3 class="h">Onde ela vive</h3><p>Da banca ao metrô. Arrasta pro lado e clica pra ver grande.</p></div>
+  <div class="track" id="sb-track" tabindex="0" aria-label="Mockups, role para o lado">
+    <figure data-bb="48"><div class="im"><img alt="Cartazes da PITICO colados num muro" loading="lazy"></div><figcaption>Cartazes</figcaption></figure>
+    <figure data-bb="53"><div class="im"><img alt="Anúncios da PITICO numa estação de metrô" loading="lazy"></div><figcaption>Metrô</figcaption></figure>
+    <figure><div class="im"><img src="sobre/mock-1.webp" alt="Mockup da revista aberta" loading="lazy"></div><figcaption>Revista</figcaption></figure>
+    <figure data-bb="50"><div class="im"><img alt="Ecobags da PITICO" loading="lazy"></div><figcaption>Ecobag</figcaption></figure>
+    <figure data-bb="54"><div class="im"><img alt="Catracas do metrô com a marca PITICO" loading="lazy"></div><figcaption>Catraca</figcaption></figure>
+    <figure data-bb="51"><div class="im"><img alt="Capinhas de celular da PITICO" loading="lazy"></div><figcaption>Capinhas</figcaption></figure>
+    <figure data-bb="49"><div class="im"><img alt="Cartões de visita da PITICO" loading="lazy"></div><figcaption>Cartão</figcaption></figure>
+    <figure data-bb="55"><div class="im"><img alt="Escada rolante do metrô com a marca PITICO" loading="lazy"></div><figcaption>Escada do metrô</figcaption></figure>
+    <figure data-bb="52"><div class="im"><img alt="Post da PITICO no Instagram" loading="lazy"></div><figcaption>Instagram</figcaption></figure>
+    <figure><div class="im"><img src="sobre/mock-2.webp" alt="Exemplares da revista empilhados" loading="lazy"></div><figcaption>Edição 01</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec pp sb-proto" id="sobre-prototipos">
+  <div class="w">
+    <div class="head">
+      <h2 class="h h2" style="color:var(--red)">Do InDesign<br>ao papel</h2>
+      <p class="body">Três rodadas de protótipo, com mentorias no caminho. Vitor Fernandes orientou espaçamentos e diagramação, Guilherme Godoy puxou a ousadia e o erro como parte do processo, e Elis Souza a estrutura, a documentação e os materiais periféricos.</p>
+    </div>
+    <div class="view" id="sb-proto-view">
+      <img class="on" src="sobre/proto-baixa.webp" alt="Diagramação da revista no InDesign com grid e mancha gráfica">
+      <img src="sobre/proto-media.webp" alt="Protótipo impresso com páginas de texto" loading="lazy">
+      <img src="sobre/proto-alta.webp" alt="Capa e contracapa impressas sobre a mesa" loading="lazy">
+    </div>
+    <div class="steps" role="tablist" aria-label="Fidelidade do protótipo">
+      <button role="tab" aria-selected="true" data-i="0"><b>Baixa</b><span>No InDesign: grid, mancha gráfica e distribuição dos textos, ainda sem acabamento.</span></button>
+      <button role="tab" aria-selected="false" data-i="1"><b>Média</b><span>Protótipo físico pra avaliar cor, tipografia, legibilidade e composição.</span></button>
+      <button role="tab" aria-selected="false" data-i="2"><b>Alta</b><span>Capa, contracapa e seleção do miolo com identidade e acabamento aplicados.</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- fim -->
+<section class="sec u sb-end grain">
+  <div class="w">
+    <div class="sb-biglogo end"><svg viewBox="0 0 981.81 601.57" role="img" aria-label="pitico"><use href="#sb-logo"/></svg></div>
+    <p class="hash">#fazdoseujeito</p>
+    <div class="acts"><a class="btn big" href="#revista">Ler a revista</a><a class="btn big" href="#comprar">Comprar a edição</a></div>
+    <p class="cred">Direção criativa e editorial de Ryan Freitas. Fotografia de Fernando Costa. Orientação de Elis Marina, Guilherme Godoy, Juliana Pirani, Lina Maria e Vitor Fernandes. Centro Universitário Belas Artes de São Paulo, 2026.</p>
+  </div>
+</section>
+<div class="sb-lb" id="sb-lb" hidden role="dialog" aria-modal="true" aria-label="Mockup ampliado"><img alt=""><button type="button" class="x">Fechar</button></div>
+<div class="toast" id="sb-toast" role="status"></div>
+</main>
+
 <main id="loja" class="shop grain" hidden>
  <div class="shop-in">
   <ol class="steps" id="shop-steps" aria-label="Etapas da compra">
@@ -1901,6 +2773,16 @@ const Shop = (() => {
     $('#shop-steps').hidden=step==='perfil'||step==='leitura';
     const bar = step === 'produto';
     buybar.hidden = !bar || edition==='digital'; document.body.classList.toggle('has-buybar', bar && edition!=='digital');
+    const sb = document.getElementById('sobre');
+    if(sb && (cur === '#sobre' || cur.startsWith('#sobre-'))){
+      home.hidden = true; loja.hidden = true; sb.hidden = false;
+      document.querySelectorAll('header nav a').forEach(a => { if(a.getAttribute('href') === '#sobre') a.setAttribute('aria-current', 'page'); });
+      const t = cur !== '#sobre' && document.getElementById(cur.slice(1));
+      if(t && scroll) requestAnimationFrame(() => t.scrollIntoView({behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start'}));
+      else window.scrollTo(0, 0);
+      paintHeader(); return;
+    }
+    if(sb) sb.hidden = true;
     if(!step){
       const was = home.hidden; home.hidden = false; loja.hidden = true;
       if(scroll){
@@ -2044,5 +2926,153 @@ const Shop = (() => {
   return {route};
 })();
 </script>
+<script id="sobre-js">
+/* ════ SOBRE A PITICO: logo, versões, paleta, tipografia e mockups ════ */
+(() => {
+  const root = document.getElementById('sobre'); if(!root) return;
+  const $s = (q, el = root) => el.querySelector(q), $$s = (q, el = root) => [...el.querySelectorAll(q)];
+  const reduce = window.matchMedia('(prefers-reduced-motion:reduce)');
+  const BB = (typeof BRANDBOOK !== 'undefined') ? BRANDBOOK : [];
+  const toastEl = $s('#sb-toast'); let toastT = 0;
+  function toast(msg){ toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 1600); }
+  const shown = []; const onShow = fn => shown.push(fn);
+  new MutationObserver(() => { if(!root.hidden) requestAnimationFrame(() => shown.forEach(f => f())); }).observe(root, {attributes:true, attributeFilter:['hidden']});
+  function tabs(list, onPick){ const bs = $$s('[role=tab]', list); bs.forEach((b, i) => b.addEventListener('click', () => { bs.forEach(x => x.setAttribute('aria-selected', x === b)); onPick(b, i); })); }
+
+  /* logo: malha, proteção e redução */
+  const stage = $s('#sb-stage'), lg = $s('#sb-lg'), sizeEl = $s('#sb-size'), red = $s('#sb-red');
+  const tg = (id, cls) => { const b = $s(id); b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); stage.classList.toggle(cls, on); }); };
+  tg('#sb-tg-grid', 'grid'); tg('#sb-tg-prot', 'prot');
+  function logoSize(){
+    const max = Math.min(stage.clientWidth * .78, 820); if(!max) return;
+    const w = red.value >= 100 ? max : Math.max(60, Math.round(max * Math.pow(red.value / 100, 3)));
+    lg.style.width = w + 'px';
+    const px = Math.round(w * 981.81 / 1462);
+    sizeEl.textContent = 'Logo com ' + px + ' px de largura' + (px < 100 ? ' · abaixo do mínimo' : '');
+    sizeEl.classList.toggle('bad', px < 100);
+  }
+  red.addEventListener('input', logoSize); addEventListener('resize', logoSize); onShow(logoSize);
+
+  /* versões */
+  const feat = $s('#sb-feat'), featUse = $s('#sb-feat-use'), featCap = $s('#sb-feat-cap');
+  tabs($s('.sb-ver .tiles'), b => { feat.style.background = b.dataset.bg; featUse.setAttribute('fill', b.dataset.fg); featCap.textContent = b.dataset.cap; });
+
+  /* paleta: copia o HEX */
+  $$s('.sb-pal2 button').forEach(b => b.addEventListener('click', () => {
+    const hex = b.dataset.hex, nm = $s('.nm', b).textContent;
+    try{ navigator.clipboard.writeText(hex).then(() => toast(nm + ' ' + hex + ' copiado'), () => toast(nm + ' ' + hex)); }catch(e){ toast(nm + ' ' + hex); }
+  }));
+
+  /* tipografia */
+  const tin = $s('#sb-type-in'), tsz = $s('#sb-type-sz'), rows = $s('#sb-type-rows');
+  const typeUpd = () => { const t = tin.value.trim() || 'Faz do seu jeito'; $$s('.sm', rows).forEach(s => s.textContent = t); rows.style.setProperty('--ts', tsz.value + 'px'); };
+  tin.addEventListener('input', typeUpd); tsz.addEventListener('input', typeUpd); typeUpd();
+
+  /* mockups: imagens do brandbook já embutidas no site */
+  $$s('.track figure[data-bb] img').forEach(img => { const s = BB[+img.closest('figure').dataset.bb]; if(s) img.src = s; });
+  const track = $s('#sb-track'), lb = $s('#sb-lb'), lbImg = $s('img', lb);
+  let dr = null, moved = false;
+  track.addEventListener('pointerdown', e => { if(e.pointerType !== 'mouse') return; dr = {x:e.clientX, s:track.scrollLeft}; moved = false; });
+  addEventListener('pointermove', e => { if(!dr) return; const dx = e.clientX - dr.x; if(Math.abs(dx) > 4){ moved = true; track.classList.add('drag'); } track.scrollLeft = dr.s - dx; });
+  addEventListener('pointerup', () => { if(dr){ dr = null; track.classList.remove('drag'); } });
+  function openLB(img){ lbImg.src = img.src; lbImg.alt = img.alt; lb.hidden = false; document.documentElement.style.overflow = 'hidden'; $s('.x', lb).focus(); }
+  function closeLB(){ if(lb.hidden) return; lb.hidden = true; document.documentElement.style.overflow = ''; }
+  track.addEventListener('click', e => { if(moved){ moved = false; return; } const f = e.target.closest('figure'); if(f) openLB($s('img', f)); });
+  lb.addEventListener('click', e => { if(e.target !== lbImg) closeLB(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && !lb.hidden){ e.stopImmediatePropagation(); closeLB(); } }, true);
+  addEventListener('hashchange', closeLB); addEventListener('popstate', closeLB);
+
+  /* revista 3D */
+  const bk = $s('#sb-bk'), book = $s('#sb-book');
+  try{ $s('#sb-fc').style.backgroundImage = `url("${REVISTA[0]}")`; $s('#sb-bc').style.backgroundImage = `url("${REVISTA_CONTRACAPA}")`; }catch(e){}
+  let ry = -28, rdrag = null, idle = true; const t0 = performance.now();
+  book.addEventListener('pointerdown', e => { rdrag = {x:e.clientX, r:ry}; idle = false; book.setPointerCapture(e.pointerId); });
+  book.addEventListener('pointermove', e => { if(!rdrag) return; ry = rdrag.r + (e.clientX - rdrag.x) * .6; bk.style.transform = `rotateY(${ry}deg) rotateX(4deg)`; });
+  ['pointerup', 'pointercancel'].forEach(t => book.addEventListener(t, () => { rdrag = null; }));
+  (function sway(t){ if(idle && !reduce.matches && !root.hidden){ ry = -28 + Math.sin((t - t0) / 1400) * 14; bk.style.transform = `rotateY(${ry}deg) rotateX(4deg)`; } requestAnimationFrame(sway); })(t0);
+
+  /* ── parte 1: o projeto ── */
+  const ED = [
+    ['Reflexão sobre o mercado, a tecnologia e o lugar de quem cria.', ['E se a bolha da IA estourar', 'O diploma não salva o briefing']],
+    ['O dia a dia de quem vive de criar, com os perrengues sem maquiagem.', ['Regra não descrita no corre', 'O seu ego não paga o aluguel', 'O milagre do sinal de 50%', 'O filtro dos clientes fantasma']],
+    ['Processo, repertório e o caminho entre a tela e o papel.', ['Confia no processo', 'Saia da tela e olhe para a rua', 'Chão de gráfica', 'Ensaio fotográfico']],
+    ['Respiro, curiosidade e o lado mais leve da criação.', ['Design no esotérico', 'Domingo à noite']]
+  ];
+  tabs($s('.sb-edit-tabs'), b => { const e = ED[+b.dataset.e]; $s('#sb-edit-d').textContent = e[0]; $s('#sb-edit-l').innerHTML = e[1].map(t => '<li>' + t + '</li>').join(''); });
+
+  const RS = [
+    'As transformações do design diante das mudanças tecnológicas: Inteligência Artificial generativa, criatividade, mercado e valorização profissional.',
+    'O design sempre acompanhou as mudanças tecnológicas. A IA generativa traz agilidade, mas abre discussões sobre autoria, criatividade e o valor do trabalho criativo.',
+    'O posicionamento ficou mais amplo: mais do que discutir tecnologia, a revista olha pra quem cria, seus processos, experiências e transformações dentro do mercado.'
+  ];
+  tabs($s('.sb-research [role=tablist]'), (b, i) => { $s('#sb-r-n').textContent = (i + 1) + '/3'; $s('#sb-r-p').textContent = RS[i]; });
+
+  const mt = $s('#sb-mani-txt');
+  if(mt){
+    const words = mt.textContent.trim().split(/\s+/), hl = new Set();
+    const p = 'trampo bom que ninguém viu.'.split(' ');
+    for(let i = 0; i <= words.length - p.length; i++) if(p.every((w, j) => words[i + j] === w)) p.forEach((_, j) => hl.add(i + j));
+    mt.innerHTML = words.map((w, i) => '<span' + (hl.has(i) ? ' class="hl"' : '') + '>' + w + '</span>').join(' ');
+    const ws = $$s('span', mt);
+    const mani = () => { if(root.hidden) return; const r = mt.getBoundingClientRect(), vh = innerHeight; const pr = reduce.matches ? 1 : Math.max(0, Math.min(1, (vh * .85 - r.top) / (r.height + vh * .3))); const n = Math.round(pr * ws.length); ws.forEach((s, i) => s.classList.toggle('on', i < n)); };
+    addEventListener('scroll', mani, {passive:true}); onShow(mani);
+  }
+
+  $$s('.sb-obj button').forEach(b => b.addEventListener('click', () => b.classList.toggle('on')));
+  $$s('.sb-just details').forEach(d => d.addEventListener('toggle', () => { if(d.open) $$s('.sb-just details').forEach(o => { if(o !== d) o.open = false; }); }));
+
+  const DD = [
+    ['Descobrir', 'Pesquisa sobre IA generativa, desvalorização profissional, mercado criativo, história e transformações do design.'],
+    ['Definir', 'Delimitação do problema, propósito, público, posicionamento e estrutura editorial da revista.'],
+    ['Desenvolver', 'Construção da identidade, grid, linguagem gráfica, editorias, pautas e primeiros protótipos.'],
+    ['Entregar', 'Refinamento, produção gráfica, protótipo editorial e materiais de divulgação.']
+  ];
+  const dz = $$s('.sb-dd .dz');
+  const ddPick = i => { dz.forEach((p, j) => p.setAttribute('fill', j === i ? '#D94A22' : '#1a0f0b')); $s('#sb-dd-n').textContent = i + 1; $s('#sb-dd-t').textContent = DD[i][0]; $s('#sb-dd-p').textContent = DD[i][1]; };
+  dz.forEach((p, i) => { p.addEventListener('click', () => ddPick(i)); p.addEventListener('mouseenter', () => ddPick(i)); p.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); ddPick(i); } }); });
+
+  /* foto da home atrás do "O que é" */
+  const hp = document.querySelector('.hero-photo'), ph = $s('#sb-photo');
+  if(hp && ph){ const set = () => { const s = hp.currentSrc || hp.src; if(s) ph.src = s; }; set(); hp.addEventListener('load', set); onShow(set); }
+
+  const peq = $s('#sb-peq');
+  if(peq){ new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) setTimeout(() => peq.classList.add('grow'), 900); else peq.classList.remove('grow'); }), {threshold: 1}).observe(peq); }
+  tabs($s('.sb-attr'), b => { $s('#sb-attr-d').textContent = b.dataset.a; });
+
+  /* ── parte 3: protótipos ── */
+  const pimgs = $$s('#sb-proto-view img');
+  tabs($s('.sb-proto .steps'), (b, i) => pimgs.forEach((im, j) => im.classList.toggle('on', j === i)));
+
+  /* ── animações de entrada ── */
+  if(!reduce.matches && 'IntersectionObserver' in window){
+    const groups = [
+      ['.sb-part b', ''], ['.sec .head > *', ''], ['.sb-ttl', 'l'], ['.sb-lede', ''], ['.sb-what-body .sb-two > *', ''],
+      ['.sb-quote', 'l'], ['.sb-research', 'r'], ['.sb-geral', ''], ['.sb-obj button', 's'], ['.sb-just', ''],
+      ['.sb-dd', ''], ['.sb-mkt', ''], ['.sb-pers .per', ''], ['.sb-concept', 'l'], ['.sb-attr button', ''], ['.sb-words', ''],
+      ['.sb-logo .lab > *', ''], ['.sb-logo .dont figure', ''], ['.sb-ver .feat', 's'], ['.sb-ver .tiles button', ''],
+      ['.sb-pal2 .c', ''], ['.sb-type .grid > *', ''], ['.sb-type .hier > div', ''],
+      ['.sb-rev2 .sb-book', 'l'], ['.sb-rev2 .info > *', 'r'], ['.sb-deliv > div', ''], ['.sb-where', ''], ['.track figure', 'r'],
+      ['.sb-proto .view', 's'], ['.sb-proto .steps button', ''], ['.sb-end .sb-biglogo', ''], ['.sb-end .hash, .sb-end .acts, .sb-end .cred', '']
+    ];
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if(!e.isIntersecting) return; const el = e.target; el.classList.add('rv-in'); io.unobserve(el);
+      setTimeout(() => { el.style.transitionDelay = ''; }, 1000 + (parseFloat(el.style.transitionDelay) || 0) * 1000);
+    }), {threshold: .12, rootMargin: '0px 0px -6% 0px'});
+    groups.forEach(([sel, dir]) => {
+      const byParent = new Map();
+      $$s(sel).forEach(el => { if(el.hasAttribute('data-rv')) return; el.setAttribute('data-rv', dir); const k = el.parentElement; const n = byParent.get(k) || 0; byParent.set(k, n + 1); el.style.transitionDelay = Math.min(n * .08, .48) + 's'; io.observe(el); });
+    });
+    root.classList.add('anim');
+
+    /* paralaxe leve na foto do "O que é" */
+    const photo = $s('#sb-photo'), wh = $s('.sb-what-hero');
+    const par = () => { if(root.hidden || !photo || !wh) return; const r = wh.getBoundingClientRect(); if(r.bottom < 0 || r.top > innerHeight) return; photo.style.transform = `translateY(${(r.top * -.18).toFixed(1)}px) scale(1.12)`; };
+    addEventListener('scroll', par, {passive:true}); onShow(par);
+  }
+
+  if(!root.hidden) shown.forEach(f => f());
+})();
+</script>
+
 </body>
 </html>
