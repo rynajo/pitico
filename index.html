@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -62,7 +62,7 @@ header.open .menu-btn span:nth-child(2){top:20.5px;transform:rotate(-45deg)}
 .hero-media{position:absolute;inset:0}
 .hero-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 /* logo oficial (SVG original). Clique nas letras: some suavemente. */
-.hero-logo{position:absolute;left:clamp(8px,2vw,32px);bottom:-5.5vw;width:min(57vw,92svh,1100px);
+.hero-logo{position:absolute;left:clamp(8px,2vw,32px);bottom:-2.5vw;width:min(57vw,92svh,1100px);
   margin:0;padding:0;border:0;background:none;color:var(--red);line-height:0;cursor:pointer;pointer-events:none;
   transform:rotate(-8deg);transform-origin:left bottom;
   transition:opacity .5s ease,transform .5s var(--ease),filter .5s ease}
@@ -109,7 +109,7 @@ header.open .menu-btn span:nth-child(2){top:20.5px;transform:rotate(-45deg)}
 .fb-stage[data-mode=double]{--n:2}
 .book{display:flex;flex:0 0 auto;width:min(100%,calc(min(78svh,700px) * var(--ar) * var(--n)));
   aspect-ratio:calc(var(--ar) * var(--n));background:transparent;position:relative;will-change:opacity}
-.book img{display:block;width:calc(100% / var(--n));height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;background:var(--paper)}
+.book img{display:block;width:calc(100% / var(--n));height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;background:transparent}
 .book img.empty{visibility:hidden}
 .fb-stage[data-mode=single] .pg-r{display:none}
 /* sombra da lombada só quando há duas páginas visíveis */
@@ -304,6 +304,171 @@ footer small{font-weight:700;font-size:.9rem}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   .js .rv{opacity:1;transform:none}
 }
+
+/* PITICO: papel sem bordas brancas artificiais. */
+.fb-stage .book{isolation:isolate;transform-style:preserve-3d;filter:drop-shadow(0 9px 11px rgba(0,0,0,.2))}
+.fb-stage .book::before{display:none!important}
+.fb-stage .book .pg-l,.fb-stage .book .pg-r{box-shadow:none;touch-action:pan-y}
+.fb-stage[data-mode=double] .book.pair::after{z-index:2;background:linear-gradient(to right,transparent 0%,rgba(0,0,0,.12) 38%,rgba(0,0,0,.27) 50%,rgba(255,255,255,.12) 58%,transparent 100%)}
+.fb-stage .leaf{z-index:5;transform-style:preserve-3d;transform-origin:left center}
+.fb-stage .leaf>div{box-shadow:inset 0 0 5px rgba(0,0,0,.05);background:transparent}
+.fb-stage .leaf .ft::after,.fb-stage .leaf .bk::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.12),transparent 32%,rgba(255,255,255,.08) 72%,rgba(0,0,0,.19));opacity:var(--curl-shadow,.1)}
+.fb-stage .leaf i{pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.01),rgba(0,0,0,.39));}
+.fb-stage .book.is-dragging,.fb-stage .book.is-turning{cursor:grabbing;user-select:none}
+.fb-stage .book{touch-action:pan-y}
+.fb-stage .corner-next{position:absolute;z-index:9;right:0;bottom:0;width:clamp(31px,9%,56px);aspect-ratio:1;border:0;padding:0;background:transparent;cursor:grab;touch-action:none}
+.fb-stage .corner-next::before{content:"";position:absolute;inset:0;clip-path:polygon(100% 0,0 100%,100% 100%);background:linear-gradient(135deg,rgba(0,0,0,.23),#d8d0c4 50%,#f8f5ed 75%);filter:drop-shadow(-3px -3px 3px rgba(0,0,0,.22));transition:clip-path .24s ease}
+.fb-stage .corner-next::after{content:"";position:absolute;inset:0;clip-path:polygon(100% 0,0 100%,0 0);background:linear-gradient(135deg,transparent 46%,rgba(0,0,0,.20) 49%,transparent 65%)}
+.fb-stage .corner-next:hover::before,.fb-stage .corner-next:focus-visible::before{clip-path:polygon(100% 0,0 100%,100% 100%,100% 0)}
+.fb-stage .corner-next .corner-hint{position:absolute;right:6px;bottom:5px;font-size:clamp(12px,2vw,20px);color:#252525;line-height:1;z-index:1;pointer-events:none;transform:rotate(-35deg)}
+.fb-stage .corner-next[hidden]{display:none!important}
+.fb-stage .book.is-turning .corner-next{opacity:0;pointer-events:none}
+.reader-sound{font:inherit;background:transparent;color:inherit;border:1px solid currentColor;border-radius:999px;padding:8px 13px;cursor:pointer;font-size:.78rem;display:inline-flex;align-items:center;gap:7px;margin:0 auto 14px}
+.reader-sound:hover{opacity:.75}
+.reader-sound:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/* O leitor utiliza a folha animada local e respeita a proporção original. */
+.fb-stage.physical-reader{display:flex;align-items:center;justify-content:center;max-width:1040px}
+.paperflip-frame{position:relative;flex:0 0 auto;width:min(100%,calc(min(78svh,700px) * var(--ar) * var(--n)));aspect-ratio:calc(var(--ar) * var(--n));min-width:0;touch-action:pan-y;filter:drop-shadow(0 12px 10px rgba(0,0,0,.22))}
+.paperflip-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;overflow:visible}
+.paperflip-canvas canvas{display:block;max-width:100%;}
+.paperflip-frame::after{content:"";position:absolute;right:0;bottom:0;width:clamp(22px,6%,44px);aspect-ratio:1;pointer-events:none;opacity:.87;clip-path:polygon(100% 0,0 100%,100% 100%);background:linear-gradient(135deg,rgba(0,0,0,.22),#dfd5c7 49%,#faf8f3 75%);filter:drop-shadow(-2px -3px 2px rgba(0,0,0,.3))}
+.physical-reader.page-active .paperflip-frame::after{display:none}
+.physical-reader.is-locked .paperflip-frame{display:none}
+.fb-stage .lock[hidden]{display:none!important}
+.lock-options{display:grid;gap:10px;width:min(100%,390px)}
+.lock-options .btn{width:100%;min-height:52px}
+.btn.digital{background:var(--green);color:var(--paper)}
+.btn.digital:hover{background:var(--ink);color:var(--paper)}
+.edition-switch{display:flex;gap:0;margin:0 0 28px;max-width:530px}
+.edition-switch button{flex:1;min-height:48px;border:2px solid var(--paper);background:transparent;color:var(--paper);font:400 1rem var(--d);text-transform:uppercase;cursor:pointer;padding:10px}
+.edition-switch button+button{border-left:0}
+.edition-switch button.on{background:var(--paper);color:var(--red)}
+.digital-cover{grid-template-columns:minmax(0,260px);justify-content:center}
+#digital-price{font-size:clamp(2rem,5vw,3.6rem);line-height:1.08;letter-spacing:-.025em}
+.digital-pending{font-size:.92rem!important;font-weight:700;border-left:4px solid var(--green);padding:12px 16px;background:rgba(0,0,0,.12)}
+#prod-digital[hidden],#prod-fisica[hidden]{display:none!important}
+@media(max-width:700px){.edition-switch{width:100%}.paperflip-frame{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.fb-stage .corner-next::before{transition:none}}
+
+/* REVISÃO PITICO — proporção real do papel / sem barras ou folhas brancas falsas */
+.fb-stage{overflow:visible;align-items:center;min-height:0}
+.fb-stage .book{align-self:center;overflow:visible;filter:drop-shadow(0 9px 12px rgba(0,0,0,.20));transition:none}
+/* Cada arquivo ocupa a sua proporção nativa: revista retrato, brandbook 16:9 */
+#rev-stage{--ar:0.71625}
+#bb-stage{--ar:1.77778}
+/* A primeira capa aparece isolada, não sobre uma folha fantasma vazia */
+.fb-stage[data-mode=double] .book.single-cover{width:min(100%,calc(min(78svh,700px) * var(--ar)));aspect-ratio:var(--ar)}
+.fb-stage[data-mode=double] .book.single-cover .pg-l{display:none!important}
+.fb-stage[data-mode=double] .book.single-cover .pg-r{display:block;width:100%;height:100%}
+.fb-stage[data-mode=double] .book.single-cover .leaf{width:100%}
+.fb-stage[data-mode=double] .book.single-cover .corner-next{width:clamp(28px,7%,44px)}
+.fb-stage .book img{object-fit:fill;object-position:center;background:transparent!important}
+.fb-stage .book img.empty{visibility:hidden!important;background:transparent!important}
+.fb-stage .book .leaf>div{background:transparent!important;overflow:hidden}
+.fb-stage .book .leaf.ft,.fb-stage .book .leaf.bk{background:transparent}
+.fb-stage .book .leaf .ft::after,.fb-stage .book .leaf .bk::after{opacity:var(--curl-shadow,.06);background:linear-gradient(90deg,rgba(10,8,7,.18),transparent 27%,rgba(255,255,255,.14) 56%,rgba(7,5,4,.32) 100%)}
+.fb-stage .book.is-turning .leaf{filter:drop-shadow(0 2px 7px rgba(0,0,0,.16))}
+.fb-stage .book .leaf i{background:linear-gradient(90deg,transparent,rgba(0,0,0,.34));}
+/* Dobra discreta, sem o quadrado branco que cobria parte da revista */
+.fb-stage .corner-next{width:clamp(26px,6.4%,43px);background:transparent;opacity:.96}
+.fb-stage .corner-next::before{background:linear-gradient(135deg,rgba(0,0,0,.22),#d1c2aa 47%,#e7dccc 80%);filter:drop-shadow(-2px -2px 3px rgba(0,0,0,.25))}
+.fb-stage .corner-next::after{background:linear-gradient(135deg,transparent 45%,rgba(0,0,0,.19) 50%,transparent 60%)}
+.fb-stage .corner-next .corner-hint{font-size:clamp(11px,1.6vw,16px);right:4px;bottom:4px}
+/* O brandbook nunca deve simular duas páginas paisagem dentro de uma tela 16:9 */
+#bb-stage .book{width:min(100%,calc(min(78svh,700px) * 1.77778));aspect-ratio:1.77778}
+#bb-stage .book .pg-l{width:100%}
+#bb-stage .book .pg-r{display:none}
+#bb-stage .book .leaf{width:100%}
+@media(max-width:700px){
+  .fb-stage .book{max-width:100%;max-height:none}
+  .fb-stage[data-mode=double] .book.single-cover{width:min(100%,calc(min(78svh,700px) * var(--ar)))}
+  #bb-stage .book{width:100%;aspect-ratio:1.77778}
+}
+
+
+/* PITICO — folhear tátil: tira a rigidez do giro plano, sem criar páginas ou bordas brancas.
+   Cada tira segue uma curva tridimensional e leva a arte original dos dois lados. */
+.fb-stage .book { perspective: 1800px; perspective-origin: 50% 45%; }
+.fb-stage .leaf{overflow:visible!important;transform-style:preserve-3d!important;}
+.fb-stage .leaf.curl-on>.ft,.fb-stage .leaf.curl-on>.bk{visibility:hidden!important}
+.fb-stage .leaf.curl-on{filter:none!important;}
+.fb-stage .curl-strips{position:absolute;inset:0;width:100%;height:100%;transform-style:preserve-3d;pointer-events:none;}
+.fb-stage .curl-strips.reverse{transform:translateX(100%) scaleX(-1);}
+.fb-stage .curl-strip{position:absolute;left:0;top:0;height:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform;}
+.fb-stage .curl-strip .curl-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:flat;}
+.fb-stage .curl-strip .curl-face.back{transform:rotateY(180deg)}
+.fb-stage .curl-strip img{position:absolute;left:0;top:0;display:block;height:100%!important;width:auto;max-width:none!important;object-fit:fill!important;-webkit-user-drag:none;user-select:none;pointer-events:none;}
+.fb-stage .curl-strip .curl-face::after{content:"";position:absolute;inset:0;background:#130b06;opacity:var(--strip-shadow,0);pointer-events:none;}
+.fb-stage .curl-strips.reverse .curl-strip img{transform:scaleX(-1);}
+.fb-stage .book.is-turning{cursor:grabbing;}
+.fb-stage .book .corner-next{transition:opacity .18s;}
+.fb-stage .book:not(.is-turning):not(.is-dragging) .corner-next:hover{transform:translate(-2px,-2px);}
+.fb-stage .book:not(.is-turning):not(.is-dragging) .corner-next:hover::before{clip-path:polygon(100% 0,0 100%,100% 100%)}
+@media(prefers-reduced-motion:reduce){.fb-stage .curl-strip{will-change:auto;}}
+\n/* PITICO / física de página: dimensões nativas da obra, nada de bordas brancas */
+.fb-stage.physical-reader{--n:1;align-items:center;justify-content:center;overflow:visible}
+.fb-stage.physical-reader[data-mode=double]{--n:2}
+.fb-stage.physical-reader .paperflip-frame{position:relative;flex:none;max-width:100%;aspect-ratio:auto!important;
+  background:transparent!important;border:0!important;overflow:visible!important;touch-action:pan-y;
+  filter:drop-shadow(0 12px 14px rgba(0,0,0,.2))}
+.fb-stage.physical-reader .paperflip-canvas{position:absolute;left:0;top:0;overflow:visible!important;
+  background:transparent!important;transition:transform .42s cubic-bezier(.25,.8,.25,1)}
+.fb-stage.physical-reader .paperflip-canvas canvas{max-width:none!important;border:0!important;background:transparent!important}
+.fb-stage.physical-reader .paperflip-frame::after{z-index:12;background:linear-gradient(135deg,transparent 42%,#ded5c1 44%,#f0e9dc 78%);
+  width:clamp(20px,5%,36px);pointer-events:none;opacity:.6}
+.fb-stage.physical-reader .paperflip-frame.is-cover::after{right:25%}
+.fb-stage.physical-reader.page-active .paperflip-frame::after{opacity:0}
+.fb-stage.physical-reader.is-locked .paperflip-frame{display:none!important}
+#rev-stage.physical-reader .paperflip-frame,#bb-stage.physical-reader .paperflip-frame{background:transparent!important}
+#rev-stage.physical-reader .lock{max-width:min(640px,100%)}
+@media(max-width:600px){.fb-stage.physical-reader .paperflip-frame{filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}}
+
+
+/* Capa em folha dupla utiliza o mesmo motor em página simples, sem elemento de capa separado. */
+.fb-stage.physical-reader[data-mode=single] .paperflip-frame{max-width:100%;}
+.fb-stage.physical-reader .paperflip-canvas img{object-fit:contain;}
+.fb-stage.physical-reader .paperflip-frame[hidden]{display:none!important;}
+
+
+/* ══ CONTA, BIBLIOTECA E CHECKOUT DIGITAL ══ */
+#shop-steps[hidden],#st-perfil[hidden],#st-leitura[hidden],#digital-delivery[hidden],#sum-frete-row[hidden],#sum-frete-note[hidden],#profile-orders[hidden],#profile-editions[hidden],#profile-auth-required[hidden],#profile-main[hidden],#reader-content[hidden],#reader-locked[hidden]{display:none!important}
+header nav .nav-profile{color:var(--paper);border-bottom:1px solid currentColor;padding-bottom:3px}
+#st-perfil .profile-intro{font-size:clamp(1.04rem,2.3vw,1.28rem);max-width:58ch;margin:0 0 26px}
+.profile-identity{display:flex;align-items:center;flex-wrap:wrap;gap:20px;padding:20px 0 26px;border-top:2px solid var(--paper);border-bottom:2px solid var(--paper);margin-bottom:30px}
+.profile-avatar{width:72px;height:72px;border-radius:50%;background:var(--green);color:var(--ink);display:grid;place-items:center;font:400 2.6rem/1 var(--d);flex:none}
+.profile-identity strong{display:block;font:400 clamp(1.4rem,2.8vw,2.1rem)/1.2 var(--d);text-transform:uppercase}
+.profile-identity small{display:block;font-size:.85rem;opacity:.83;overflow-wrap:anywhere}
+.profile-identity .profile-actions{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}
+.profile-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.profile-tabs button{font:400 clamp(1rem,2vw,1.3rem)/1 var(--d);text-transform:uppercase;background:transparent;border:2px solid var(--paper);color:var(--paper);padding:13px 18px 11px;cursor:pointer}
+.profile-tabs button[aria-selected=true]{background:var(--paper);color:var(--red)}
+.library-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.edition-card{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;background:var(--paper);color:var(--ink);padding:17px;align-items:start;min-height:205px}
+.edition-card img{width:100%;aspect-ratio:.71625;object-fit:cover;box-shadow:5px 5px 0 rgba(0,0,0,.17)}
+.edition-card .eyebrow{display:block;font-weight:800;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+.edition-card h3{font:400 1.55rem/1.05 var(--d);text-transform:uppercase;margin:0 0 12px;color:var(--ink)}
+.edition-card p{font-size:.84rem;line-height:1.35;margin:0 0 12px}
+.edition-card .btn{font-size:.85rem;padding:10px 12px 8px;min-height:41px}
+.profile-empty{background:rgba(255,255,255,.075);border:2px solid var(--paper);padding:clamp(20px,3vw,36px)}
+.profile-empty h3{font:400 clamp(1.8rem,5vw,3.2rem)/1 var(--d);text-transform:uppercase;margin:0 0 12px}
+.profile-empty p{max-width:53ch;margin:0 0 18px}
+.orders-table{width:100%;border-collapse:collapse;text-align:left}
+.orders-table th,.orders-table td{padding:15px 8px;border-bottom:2px solid var(--paper);font-size:.9rem}
+.orders-table th{text-transform:uppercase;font-size:.78rem;letter-spacing:.03em}
+.order-status{font-weight:800;text-transform:uppercase;font-size:.78rem}
+.reader-private{max-width:1030px;margin:0 auto}
+.reader-private .private-book{width:100%;aspect-ratio:1.32;background:var(--ink);margin:26px 0 20px;box-shadow:12px 14px 0 rgba(0,0,0,.19)}
+.reader-private iframe{display:block;width:100%;height:100%;border:0;background:var(--paper)}
+.reader-private .form-foot{margin-bottom:18px}
+.digital-note{font-size:.86rem;line-height:1.45;max-width:52ch}
+#f-checkout #digital-delivery{border-top:0;margin:0;padding:0}
+#f-checkout #digital-delivery .digital-delivery-inner{border:2px solid var(--paper);padding:20px;margin-bottom:28px}
+#f-checkout #digital-delivery .digital-delivery-inner strong{display:block;font:400 1.4rem/1.1 var(--d);text-transform:uppercase;margin-bottom:8px}
+#f-checkout #digital-delivery .digital-delivery-inner p{margin:0;font-size:.95rem}
+#pay-btn:disabled{cursor:not-allowed;opacity:.65}
+#shipping-fields[hidden],#sum-frete[hidden],#sum-frete-label[hidden]{display:none!important}
+@media(max-width:760px){header nav .nav-profile{font-size:inherit}.edition-card{grid-template-columns:95px minmax(0,1fr)}.profile-identity .profile-actions{width:100%;margin-left:0}.orders-table{display:block;overflow-x:auto}.reader-private .private-book{aspect-ratio:.78}}
+
 </style>
 </head>
 <body>
@@ -315,6 +480,7 @@ footer small{font-weight:700;font-size:.9rem}
     <a href="#manifesto">Manifesto</a>
     <a href="#brandbook">Brandbook</a>
     <a href="#comprar" class="nav-buy">Comprar</a>
+    <a href="#perfil" class="nav-profile" aria-label="Minha conta e minhas edições">Minha conta</a>
   </nav>
   <button class="menu-btn" id="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Abrir menu"><span></span><span></span></button>
 </header>
@@ -352,7 +518,10 @@ footer small{font-weight:700;font-size:.9rem}
       <p class="kicker" id="lock-kicker"></p>
       <h3 class="D">O resto é<br>no papel.</h3>
       <p id="lock-text"></p>
-      <a class="btn red big" href="#comprar">Quero minha PITICO</a>
+      <div class="lock-options" aria-label="Comprar a revista completa">
+        <a class="btn red big" href="#comprar" data-product-choice="physical">Comprar edição física</a>
+        <a class="btn digital big" href="#comprar" data-product-choice="digital">Comprar digital · R$ 39,90</a>
+      </div>
       <button class="back" type="button" id="lock-back"></button>
     </div>
   </div>
@@ -394,7 +563,7 @@ footer small{font-weight:700;font-size:.9rem}
 <!-- LOJA -->
 <main id="loja" class="shop grain" hidden>
  <div class="shop-in">
-  <ol class="steps" aria-label="Etapas da compra">
+  <ol class="steps" id="shop-steps" aria-label="Etapas da compra">
     <li data-step="produto"><b>1</b> A revista</li>
     <li data-step="conta"><b>2</b> Sua conta</li>
     <li data-step="checkout"><b>3</b> Pedido</li>
@@ -403,7 +572,11 @@ footer small{font-weight:700;font-size:.9rem}
   <!-- ETAPA 1 -->
   <section id="st-produto" aria-labelledby="h-produto" hidden>
     <h2 class="D" id="h-produto" tabindex="-1">Leve a PITICO <span>pra casa.</span></h2>
-    <div class="prod">
+    <div class="edition-switch" role="group" aria-label="Escolha a edição">
+      <button type="button" id="edition-physical" class="on" aria-pressed="true">Edição física</button>
+      <button type="button" id="edition-digital" aria-pressed="false">Edição digital</button>
+    </div>
+    <div class="prod" id="prod-fisica">
       <div class="prod-pics" style="--ar:0.71625">
         <figure><img id="prod-cover" alt="Capa da revista PITICO: rosto de um jovem de cabelo espetado fazendo careta, sobre fundo vermelho"><figcaption>Capa</figcaption></figure>
         <figure class="back"><img id="prod-back" alt="Contracapa da revista PITICO: pessoas de terno em um estúdio vermelho tomado por fumaça"><figcaption>Contracapa</figcaption></figure>
@@ -420,6 +593,18 @@ footer small{font-weight:700;font-size:.9rem}
         <p class="who" id="who-produto" hidden></p>
       </div>
     </div>
+    <div class="prod" id="prod-digital" hidden>
+      <div class="prod-pics digital-cover" style="--ar:0.71625">
+        <figure><img id="digital-cover-img" alt="Capa da revista PITICO, edição digital"><figcaption>Edição 01 · Digital</figcaption></figure>
+      </div>
+      <div class="prod-info">
+        <p>Sem frete e sem estante: a PITICO completa, para ler na tela e continuar descobrindo novos criativos.</p>
+        <ul class="facts"><li>Conteúdo completo da edição 01</li><li>Leitura digital, sem o limite da prévia</li><li>Acesso após confirmação da compra</li></ul>
+        <p class="price"><strong id="digital-price">R$ 39,90</strong></p>
+        <a class="btn big" id="digital-buy-link" href="#checkout" data-buy>Comprar digital · R$ 39,90</a>
+        <p id="digital-pending" class="digital-note">Após o pagamento confirmado, a edição aparece na sua biblioteca, dentro de “Minha conta”.</p>
+      </div>
+    </div>
   </section>
 
   <!-- ETAPA 2 -->
@@ -427,15 +612,15 @@ footer small{font-weight:700;font-size:.9rem}
     <h2 class="D" id="h-conta" tabindex="-1">Quem <span>vai levar?</span></h2>
     <div class="panel">
       <div class="note" id="auth-off" hidden>
-        <b>Login ainda não configurado</b>
-        Os formulários já validam os dados, mas contas só são criadas e autenticadas depois que o serviço de autenticação for ligado em <code>PITICO_CONFIG.auth</code>. Nenhuma conta é simulada.
-        <br><a class="tlink" href="#checkout" id="preview-co">Ver a estrutura do checkout (pré-visualização)</a>
+        <b>Acesso em preparação</b>
+        Estamos preparando o cadastro e a entrada na sua conta PITICO. Por enquanto, esta tela é uma prévia e não cria contas de verdade.
+        <br><a class="tlink" href="#checkout" id="preview-co">Visualizar a tela de pagamento</a>
       </div>
       <div class="note" id="auth-msg" role="status" aria-live="polite" hidden></div>
 
       <div id="auth-logged" hidden>
         <p class="who" id="who-conta"></p>
-        <div class="form-foot"><a class="btn" href="#checkout">Continuar para o pedido</a><button class="linkbtn" type="button" data-logout>Sair</button></div>
+        <div class="form-foot"><a class="btn" href="#checkout">Continuar para o pedido</a><a class="btn" href="#perfil">Minhas edições</a><button class="linkbtn" type="button" data-logout>Sair</button></div>
       </div>
 
       <div id="auth-forms">
@@ -487,7 +672,7 @@ footer small{font-weight:700;font-size:.9rem}
             <label class="field"><span>Telefone</span><input type="tel" name="telefone" inputmode="tel" autocomplete="tel-national" placeholder="(00) 00000-0000" maxlength="16" required></label>
           </div>
         </fieldset>
-        <fieldset>
+        <fieldset id="shipping-fields">
           <legend>Endereço de entrega</legend>
           <div class="grid2">
             <label class="field"><span>CEP</span><input type="text" name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" required><small class="hint" id="cep-hint" aria-live="polite"></small></label>
@@ -499,18 +684,21 @@ footer small{font-weight:700;font-size:.9rem}
             <label class="field"><span>Cidade</span><input type="text" name="cidade" autocomplete="address-level2" required></label>
           </div>
         </fieldset>
+        <fieldset id="digital-delivery" hidden>
+          <div class="digital-delivery-inner"><strong>Vai direto para sua biblioteca.</strong><p>Sem frete ou endereço: a edição digital fica vinculada à sua conta PITICO assim que o pagamento for confirmado.</p></div>
+        </fieldset>
         <fieldset>
           <legend>Forma de pagamento</legend>
-          <div class="note" id="pay-off"><b>Pagamento ainda não integrado</b>Esta etapa depende da integração com um gateway de pagamento (<code>PITICO_CONFIG.pagamento</code>). Enquanto ela não existir, nenhum pedido é concluído e nenhuma cobrança é feita.</div>
+          <div class="note" id="pay-off"><b>Pagamento em preparação</b>A compra ainda não está habilitada. Quando o sistema de pagamento estiver conectado, você poderá finalizar o pedido com segurança nesta etapa.</div>
           <p id="pay-on" hidden>O pagamento é feito em ambiente seguro do nosso parceiro de pagamentos. Você escolhe a forma de pagamento na próxima tela.</p>
         </fieldset>
       </div>
       <aside class="summary" aria-labelledby="h-sum">
         <h3 class="D" id="h-sum">Resumo do pedido</h3>
-        <div class="sum-item"><img id="sum-cover" alt=""><div><b>Revista PITICO</b><small>Edição física · 1 unidade</small></div></div>
+        <div class="sum-item"><img id="sum-cover" alt=""><div><b>Revista PITICO</b><small id="sum-kind">Edição física · 1 unidade</small></div></div>
         <dl>
           <dt>Revista</dt><dd id="sum-price"></dd>
-          <dt>Frete</dt><dd id="sum-frete">a calcular</dd>
+          <dt id="sum-frete-label">Frete</dt><dd id="sum-frete">a calcular</dd>
           <dt class="tot">Total</dt><dd class="tot" id="sum-total"></dd>
         </dl>
         <p class="fine" id="sum-frete-note">O frete é calculado conforme o endereço de entrega assim que o serviço de frete estiver integrado.</p>
@@ -519,6 +707,50 @@ footer small{font-weight:700;font-size:.9rem}
         <p class="fine" id="who-checkout" hidden></p>
       </aside>
     </form>
+  </section>
+
+  <!-- ÁREA DO LEITOR: PERFIL E MINHAS EDIÇÕES -->
+  <section id="st-perfil" aria-labelledby="h-perfil" hidden>
+    <h2 class="D" id="h-perfil" tabindex="-1">Meu canto <span>na PITICO.</span></h2>
+    <p class="profile-intro">Seu perfil, suas compras e suas próximas leituras. Tudo o que é seu, num só lugar.</p>
+    <div id="profile-auth-required" class="profile-empty" hidden>
+      <h3>Primeiro, entre na sua conta.</h3>
+      <p>Para consultar suas edições e pedidos, faça login com o e-mail usado na compra.</p>
+      <a href="#conta" class="btn">Entrar ou criar conta</a>
+    </div>
+    <div id="profile-main" hidden>
+      <div class="profile-identity">
+        <div class="profile-avatar" aria-hidden="true" id="profile-initial">P</div>
+        <div><strong id="profile-name">Leitor PITICO</strong><small id="profile-email"></small></div>
+        <div class="profile-actions"><button type="button" class="btn" id="profile-refresh">Atualizar biblioteca</button><button type="button" class="linkbtn" data-logout>Sair da conta</button></div>
+      </div>
+      <div class="profile-tabs" role="tablist" aria-label="Conteúdo da conta">
+        <button id="tab-editions" role="tab" aria-selected="true" aria-controls="profile-editions" type="button">Minhas edições</button>
+        <button id="tab-orders" role="tab" aria-selected="false" aria-controls="profile-orders" type="button">Meus pedidos</button>
+      </div>
+      <p id="profile-status" class="note" role="status" aria-live="polite" hidden></p>
+      <div id="profile-editions" role="tabpanel" aria-labelledby="tab-editions">
+        <div id="edition-library" class="library-grid"></div>
+      </div>
+      <div id="profile-orders" role="tabpanel" aria-labelledby="tab-orders" hidden>
+        <div id="orders-library"></div>
+      </div>
+      <div class="form-foot"><a class="tlink" href="#comprar">Conhecer as edições disponíveis</a></div>
+    </div>
+  </section>
+
+  <!-- Leitura protegida: somente uma URL temporária aprovada pelo servidor -->
+  <section id="st-leitura" aria-labelledby="h-leitura" hidden>
+    <div class="reader-private">
+      <h2 class="D" id="h-leitura" tabindex="-1">Sua edição. <span>Do seu jeito.</span></h2>
+      <div class="form-foot"><a href="#perfil" class="btn">Voltar para minhas edições</a><a id="reader-open" class="tlink" href="#perfil" target="_blank" rel="noopener noreferrer" hidden>Abrir leitura em outra aba</a></div>
+      <div id="reader-locked" class="profile-empty" hidden>
+        <h3>Essa edição ainda não está na sua biblioteca.</h3>
+        <p>O acesso digital é liberado somente depois da confirmação do pagamento.</p>
+        <a href="#comprar" class="btn" data-product-choice="digital">Ver edição digital</a>
+      </div>
+      <div id="reader-content" hidden><p id="reader-title" class="profile-intro"></p><div class="private-book"><iframe id="reader-frame" title="Leitor da edição digital PITICO" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></div></div>
+    </div>
   </section>
  </div>
 </main>
@@ -533,6 +765,8 @@ footer small{font-weight:700;font-size:.9rem}
   <small>pitico — crescer junto com quem está começando.</small>
 </footer>
 
+<!-- Motor de folhear StPageFlip 2.0.7 (MIT): dobra pelo canto, arraste, sombra e física de página. -->
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 <script>
 document.documentElement.classList.add('js');
 
@@ -558,8 +792,14 @@ document.documentElement.classList.add('js');
 const PITICO_CONFIG = {
   auth:      { supabaseUrl: '', supabaseAnonKey: '' },   /* supabaseAnonKey = chave pública (sb_publishable_…) */
   pagamento: { endpoint: '' },
+  /* GET com Bearer token: {edicoes:[{sku,titulo,leitura_url}],pedidos:[{id,sku,status,total_centavos,criado_em}]}.
+     Somente o servidor, após confirmação do gateway, pode conceder acesso.
+     leitura_url precisa ser HTTPS, temporária e exclusiva do comprador. */
+  biblioteca: { endpoint: '' },
   frete:     { endpoint: '' },
-  produto:   { sku: 'pitico-edicao-fisica', nome: 'Revista PITICO — edição física', precoCentavos: 5990 }
+  produto:   { sku: 'pitico-edicao-fisica', nome: 'Revista PITICO — edição física', precoCentavos: 5990 },
+  /* O PDF completo NÃO faz parte deste HTML. Acesso somente por servidor após compra. */
+  digital:   { sku: 'pitico-edicao-digital', nome: 'Revista PITICO — edição digital', precoCentavos: 3990 }
 };
 
 /* Páginas liberadas para leitura on-line. As demais não estão neste arquivo. */
@@ -582,9 +822,262 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion:reduce)');
                     (índice ímpar à esquerda), como na revista impressa.
    Trocar de modo nunca muda p, então a leitura não “pula”.
    ════════════════════════════════════════════════════════════════════ */
+
+// Som original enviado para o projeto, embutido no HTML (sem download externo).
+const PITICO_PAGE_SOUND_URI = 'data:audio/mpeg;base64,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VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7QMTzgAp8jy3svMcg55Bj8YYMvFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQxOYBwzg1GWyIwyAWgOJU8QAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xDE1gPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==';
+// Áudio original com o silêncio inicial removido. Pré-decodificado para evitar
+// latência de MP3 quando a pessoa começa a folhear.
+const PITICO_PAGE_SOUND = new Audio(PITICO_PAGE_SOUND_URI);
+PITICO_PAGE_SOUND.preload = 'auto';
+PITICO_PAGE_SOUND.volume = .82;
+let piticoAudioContext=null, piticoAudioBuffer=null, piticoLastSoundAt=-1000;
+function primePiticoPageSound(){
+  if(piticoAudioContext)return;
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  try{
+    piticoAudioContext=new AudioCtx();
+    const raw=atob(PITICO_PAGE_SOUND_URI.substring(PITICO_PAGE_SOUND_URI.indexOf(',')+1));
+    const data=new Uint8Array(raw.length);
+    for(let i=0;i<raw.length;i++)data[i]=raw.charCodeAt(i);
+    piticoAudioContext.decodeAudioData(data.buffer).then(buf=>{piticoAudioBuffer=buf;}).catch(()=>{});
+  }catch(_){piticoAudioContext=null;}
+}
+primePiticoPageSound();
+// Desbloqueia Web Audio no primeiro gesto, antes de qualquer arraste de página.
+document.addEventListener('pointerdown',()=>{
+  if(piticoAudioContext?.state==='suspended')piticoAudioContext.resume().catch(()=>{});
+},{once:true,passive:true});
+function playPiticoPageSound(enabled=true){
+  if(!enabled)return;
+  // O motor pode emitir dois estados na mesma virada; evita dois sons sobrepostos.
+  const now=performance.now();
+  if(now-piticoLastSoundAt<450)return;
+  piticoLastSoundAt=now;
+  try{
+    if(piticoAudioContext && piticoAudioBuffer){
+      if(piticoAudioContext.state==='suspended')piticoAudioContext.resume().catch(()=>{});
+      const source=piticoAudioContext.createBufferSource();
+      const gain=piticoAudioContext.createGain();
+      source.buffer=piticoAudioBuffer;
+      gain.gain.value=.85;
+      source.connect(gain).connect(piticoAudioContext.destination);
+      source.start(0);
+      source.onended=()=>{source.disconnect();gain.disconnect();};
+      return;
+    }
+    // Compatibilidade: usa o MP3 já pré-carregado se Web Audio não estiver pronto.
+    PITICO_PAGE_SOUND.pause();
+    PITICO_PAGE_SOUND.currentTime=0;
+    const play=PITICO_PAGE_SOUND.play();
+    if(play?.catch)play.catch(()=>{});
+  }catch(_){}
+}
+
+function makePhysicalViewer({pages, thumbs=pages, total=pages.length, stage, prevBtn, nextBtn, countEl, thumbsEl, lockEl=null, onLock=null}){
+  const hasLock=!!lockEl && total>pages.length;
+  const last=pages.length-1;
+  let current=0,mode='single',locked=false,engine=null,soundOn=true;
+  let activeKind='',lastFrameWidth=0,remountTimer=0,ignoreFlip=false,soundPhaseActive=false;
+  const originalBook=$('.book',stage);
+  if(originalBook)originalBook.remove();
+  stage.classList.add('physical-reader');
+  const frame=document.createElement('div'),canvas=document.createElement('div');
+  frame.className='paperflip-frame';canvas.className='paperflip-canvas';
+  frame.append(canvas);stage.insertBefore(frame,lockEl||null);
+  const soundBtn=document.createElement('button');
+  soundBtn.type='button';soundBtn.className='reader-sound';
+  soundBtn.textContent='♪ Som ligado';soundBtn.setAttribute('aria-pressed','true');
+  soundBtn.setAttribute('aria-label','Desativar som ao virar página');
+  stage.parentElement.insertBefore(soundBtn,stage);
+  soundBtn.onclick=()=>{
+    soundOn=!soundOn;
+    soundBtn.textContent=soundOn?'♪ Som ligado':'♪ Som desligado';
+    soundBtn.setAttribute('aria-pressed',String(soundOn));
+    soundBtn.setAttribute('aria-label',soundOn?'Desativar som ao virar página':'Ativar som ao virar página');
+  };
+  const noise=()=>playPiticoPageSound(soundOn);
+  // Página de bloqueio é apenas um gatilho de venda: não carrega conteúdo após a prévia.
+  const gateImage='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="700" height="980"><rect width="700" height="980" fill="#D94A22"/><text x="50%" y="46%" text-anchor="middle" fill="white" font-family="Arial" font-size="65" font-weight="900">CONTINUA...</text></svg>');
+  const buttons=[];
+  const isCover=()=>mode==='double'&&current===0;
+  const normalize=i=>mode==='double'&&i>0?(i%2===0?i-1:i):i;
+  function count(){
+    if(locked)return (pages.length+1)+'–'+total+' / '+total;
+    if(mode==='single'||current===0)return (current+1)+' / '+total;
+    return (current+1)+'–'+Math.min(current+2,pages.length)+' / '+total;
+  }
+  function sync(){
+    if(countEl)countEl.textContent=count();
+    prevBtn.disabled=!locked&&current===0;
+    nextBtn.disabled=locked||(!hasLock&&((mode==='single'&&current>=last)||(mode==='double'&&current>0&&current+1>=last)));
+    buttons.forEach((b,i)=>b.setAttribute('aria-current',String(i===pages.length?locked:!locked&&(mode==='single'?i===current:(current===0?i===0:(i===current||i===current+1))))));
+    const active=buttons[locked?buttons.length-1:Math.min(current,last)];
+    if(active&&thumbsEl.scrollTo){
+      const x=active.offsetLeft-(thumbsEl.clientWidth-active.offsetWidth)/2;
+      thumbsEl.scrollTo({left:x,behavior:reduceMotion.matches?'auto':'smooth'});
+    }
+  }
+  function displayLock(){
+    locked=true;frame.hidden=true;stage.classList.add('is-locked');
+    if(lockEl)lockEl.hidden=false;
+    if(onLock)onLock({from:pages.length+1,to:total,lastFree:pages.length});
+    sync();
+  }
+  function displayPages(){
+    locked=false;frame.hidden=false;stage.classList.remove('is-locked');
+    if(lockEl)lockEl.hidden=true;
+    sync();
+  }
+  function destroyEngine(){
+    clearTimeout(remountTimer);
+    if(engine){try{engine.destroy()}catch(e){}engine=null;}
+    if(!canvas.isConnected)frame.append(canvas);
+    canvas.replaceChildren();
+  }
+  function mount(){
+    soundPhaseActive=false;
+    destroyEngine();
+    // A capa usa EXATAMENTE o mesmo leitor e geometria da folha simples.
+    // Só após virar a capa o motor é remontado em folha dupla com páginas 2–3.
+    const cover=isCover();
+    activeKind=cover?'cover':mode;
+    stage.dataset.mode=cover?'single':mode;
+    const ar=Number.parseFloat(stage.style.getPropertyValue('--ar'))||.71625;
+    const leaves=(mode==='double'&&!cover)?2:1;
+    const available=Math.max(100,stage.getBoundingClientRect().width||stage.clientWidth||window.innerWidth);
+    lastFrameWidth=available;
+    const limitH=Math.min(700,Math.max(240,window.innerHeight*.78));
+    const w=Math.max(55,Math.min(limitH*ar,available/leaves));
+    const h=w/ar;
+    // Sem zoom, object-fit:cover, achatamento ou folha fictícia.
+    frame.style.width=(w*leaves)+'px';frame.style.height=h+'px';
+    canvas.style.width=(w*leaves)+'px';canvas.style.height=h+'px';
+    canvas.style.transform='none';frame.style.overflow='visible';
+    // Na capa em dupla: motor simples com as páginas 1 e 2 para permitir dobra real.
+    // Depois: motor duplo começa na página 2 e exibe 2–3, 4–5 etc.
+    const material=cover?pages.slice(0,2):(mode==='double'?pages.slice(1):pages);
+    const sources=hasLock&&!cover?[...material,gateImage]:material;
+    const offset=cover?0:(mode==='double'?1:0);
+    ignoreFlip=true;
+    engine=new St.PageFlip(canvas,{
+      width:Math.round(w),height:Math.round(h),size:'fixed',
+      usePortrait:leaves===1,showCover:false,drawShadow:true,
+      maxShadowOpacity:.5,flippingTime:1050,swipeDistance:20,
+      disableFlipByClick:false,mobileScrollSupport:true,autoSize:false,
+      startPage:cover?0:Math.max(0,current-offset)
+    });
+    engine.on('flip',ev=>{
+      if(ignoreFlip)return;
+      const idx=Number(ev.data);if(!Number.isFinite(idx))return;
+      // O resultado da primeira virada é a abertura da dupla 2–3.
+      if(cover){
+        if(idx>=1){current=1;
+          // Evita destruir o motor no meio do próprio evento de virada.
+          remountTimer=setTimeout(()=>{if(mode==='double'&&current===1&&!locked)mount()},20);
+        }
+        return;
+      }
+      if(idx>=material.length){displayLock();return;}
+      const dest=normalize(Math.max(0,Math.min(last,idx+offset)));
+      if(dest!==current){current=dest;}
+      displayPages();
+    });
+    // Toca no começo da dobra/arraste, não no evento 'flip' (que é no fim).
+    engine.on('changeState',ev=>{
+      const state=ev.data;
+      stage.classList.toggle('page-active',state==='flipping'||state==='user_fold'||state==='fold_corner');
+      if(state==='flipping'||state==='user_fold'){
+        if(!soundPhaseActive){soundPhaseActive=true;noise();}
+      }else if(state==='read')soundPhaseActive=false;
+    });
+    engine.loadFromImages(sources);
+    ignoreFlip=false;
+    displayPages();
+  }
+  function next(){
+    if(locked)return;
+    if(mode==='double'&&current>0&&current+1>=last){if(hasLock){noise();displayLock();}return;}
+    if(mode==='single'&&current>=last){if(hasLock){noise();displayLock();}return;}
+    // Setas: o som inicia junto com o comando de virar.
+    if(engine){soundPhaseActive=true;noise();engine.flipNext('bottom');}
+  }
+  function prev(){
+    if(locked){current=normalize(last);mount();return;}
+    if(current===0)return;
+    if(mode==='double'&&current===1){noise();current=0;mount();return;}
+    if(engine){soundPhaseActive=true;noise();engine.flipPrev('bottom');}
+  }
+  function goTo(n){
+    if(n>=pages.length){if(hasLock)displayLock();return;}
+    const dest=normalize(Math.max(0,Math.min(last,n)));
+    if(locked||dest===0||isCover()){
+      current=dest;locked=false;mount();return;
+    }
+    current=dest;locked=false;
+    try{engine?.turnToPage(mode==='double'?dest-1:dest)}catch(e){mount()}
+    displayPages();
+  }
+  function setMode(which){
+    if(which===mode||(which!=='single'&&which!=='double'))return;
+    mode=which;current=normalize(Math.min(last,current));locked=false;mount();
+  }
+  pages.forEach((src,i)=>{
+    const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Página '+(i+1));
+    const im=document.createElement('img');im.loading='lazy';im.decoding='async';
+    im.src=thumbs[i]||src;im.draggable=false;im.alt='';b.append(im);
+    b.onclick=()=>goTo(i);thumbsEl.append(b);buttons.push(b);
+  });
+  if(hasLock){
+    const b=document.createElement('button');b.type='button';b.className='tlock';
+    b.innerHTML='<span>+'+(total-pages.length)+'</span><span>páginas</span>';
+    b.setAttribute('aria-label','Acessar opções de compra');
+    b.onclick=displayLock;thumbsEl.append(b);buttons.push(b);
+  }
+  prevBtn.onclick=prev;nextBtn.onclick=next;
+  stage.closest('section').addEventListener('keydown',e=>{
+    if(e.target.closest('input,select,textarea,button'))return;
+    if(e.key==='ArrowLeft'){e.preventDefault();prev()}
+    if(e.key==='ArrowRight'){e.preventDefault();next()}
+  });
+  if(typeof ResizeObserver!=='undefined'){
+    new ResizeObserver(()=>{
+      if(locked||document.hidden)return;
+      const w=stage.getBoundingClientRect().width;
+      if(Math.abs(w-lastFrameWidth)<3)return;
+      clearTimeout(remountTimer);
+      remountTimer=setTimeout(()=>{if(!locked)mount()},170);
+    }).observe(stage);
+  }
+  mount();
+  return {setMode,next,prev,goTo,getMode:()=>mode,getPage:()=>current};
+}
+
 function makeViewer({pages, thumbs=pages, total=pages.length, stage, prevBtn, nextBtn, countEl, thumbsEl, lockEl=null, onLock=null}){
+  if(window.St && typeof window.St.PageFlip==='function') return makePhysicalViewer({pages,thumbs,total,stage,prevBtn,nextBtn,countEl,thumbsEl,lockEl,onLock});
   const book = $('.book', stage), imL = $('.pg-l', book), imR = $('.pg-r', book);
   const leaf = $('.leaf', book), fFront = $('.ft', leaf), fBack = $('.bk', leaf);
+  // O indicador fica dentro do livro e acompanha a geometria simples/dupla.
+  const corner = document.createElement('button');
+  corner.type = 'button'; corner.className = 'corner-next';
+  corner.setAttribute('aria-label','Virar para a próxima página');
+  corner.title = 'Virar página'; corner.innerHTML = '<span class="corner-hint" aria-hidden="true">↗</span>';
+  book.appendChild(corner);
+  const soundButton = document.createElement('button');
+  soundButton.type = 'button'; soundButton.className = 'reader-sound';
+  soundButton.setAttribute('aria-label','Desativar som ao virar página');
+  soundButton.textContent = '♪ Som ligado'; soundButton.setAttribute('aria-pressed','true');
+  stage.parentElement.insertBefore(soundButton, stage);
+  let soundOn = true, soundCtx = null;
+  soundButton.addEventListener('click', () => {
+    soundOn = !soundOn;
+    soundButton.textContent = soundOn ? '♪ Som ligado' : '♪ Som desligado';
+    soundButton.setAttribute('aria-label',soundOn ? 'Desativar som ao virar página' : 'Ativar som ao virar página');
+    soundButton.setAttribute('aria-pressed',String(soundOn));
+  });
+  // Som de folhear fornecido para a PITICO, também no leitor alternativo.
+  function pageSound(){ playPiticoPageSound(soundOn); }
+
   const hasLock = !!lockEl && total > pages.length;
   const last = pages.length - 1;
   let p = 0, mode = 'single', locked = false, ticket = 0;
@@ -600,10 +1093,10 @@ function makeViewer({pages, thumbs=pages, total=pages.length, stage, prevBtn, ne
     }
     return decoded.get(i);
   }
-  function view(){
-    if(mode === 'single') return {l:p, r:null};
-    if(p === 0) return {l:null, r:0};
-    const l = p % 2 ? p : p - 1;
+  function view(q=p){
+    if(mode === 'single') return {l:q, r:null};
+    if(q === 0) return {l:null, r:0};
+    const l = q % 2 ? q : q - 1;
     return {l, r: l + 1 <= last ? l + 1 : null};
   }
   const shownIdx = v => [v.l, v.r].filter(i => i != null);
@@ -620,27 +1113,166 @@ function makeViewer({pages, thumbs=pages, total=pages.length, stage, prevBtn, ne
   }
   function endFlip(){ if(flipEnd){ const f = flipEnd; flipEnd = null; f(); } }
 
-  /* PAGE FLIP
-     Folha dupla: a folha gira 180° sobre a lombada — frente = página que sai, verso = página que chega.
-     Página simples: a folha gira 90° sobre a borda esquerda e revela a seguinte por baixo. */
-  function flip(from, to, dir){
-    const dbl = mode === 'double';
-    let front, back = null, a, b, after;
-    if(dbl && dir > 0){ front = from.r; back = to.l; put(imR, to.r); leaf.style.left = '50%'; leaf.style.transformOrigin = 'left center'; a = 0; b = -180; after = () => put(imL, to.l); }
-    else if(dbl){       front = from.l; back = to.r; put(imL, to.l); leaf.style.left = '0';   leaf.style.transformOrigin = 'right center'; a = 0; b = 180;  after = () => put(imR, to.r); }
-    else if(dir > 0){   front = from.l; put(imL, to.l); leaf.style.left = '0'; leaf.style.transformOrigin = 'left center'; a = 0; b = -90; after = () => {}; }
-    else {              front = to.l;                   leaf.style.left = '0'; leaf.style.transformOrigin = 'left center'; a = -90; b = 0; after = () => put(imL, to.l); }
-    face(fFront, front); face(fBack, back); leaf.hidden = false;
-    const dur = dbl ? 720 : 440;
-    const ease = dbl ? 'cubic-bezier(.42,.04,.26,1)' : (dir > 0 ? 'cubic-bezier(.5,.05,.85,.55)' : 'cubic-bezier(.15,.45,.5,.95)');
-    const turn = leaf.animate([{transform:'rotateY(' + a + 'deg)'}, {transform:'rotateY(' + b + 'deg)'}], {duration:dur, easing:ease, fill:'forwards'});
-    const sh1 = $('i', fFront).animate(dbl ? [{opacity:0}, {opacity:.3, offset:.5}, {opacity:.3}] : (dir > 0 ? [{opacity:0}, {opacity:.4}] : [{opacity:.4}, {opacity:0}]), {duration:dur, easing:ease});
-    const sh2 = $('i', fBack).animate([{opacity:.3}, {opacity:.3, offset:.5}, {opacity:0}], {duration:dur, easing:ease});
-    flipEnd = () => {
-      after(); book.classList.toggle('pair', to.l != null && to.r != null);
-      leaf.hidden = true; turn.cancel(); sh1.cancel(); sh2.cancel();
-    };
-    turn.onfinish = endFlip;
+  /* Virada automática: usa exatamente a mesma folha curva do arraste,
+     sem dependências externas. O usuário consegue observar a página dobrando. */
+  let autoCurlToken=0;
+  function flip(from,to,dir){
+    const token=++autoCurlToken;
+    const g=startPaper(dir,p,.76,from,to);
+    if(!g||g.raw)return;
+    g.automatic=true;
+    let begin=0;
+    const duration=mode==='double'?1250:970;
+    function tick(now){
+      if(token!==autoCurlToken)return;
+      if(!begin)begin=now;
+      const t=clamp((now-begin)/duration);
+      // A folha começa devagar, ganha velocidade e termina sem um corte abrupto.
+      const eased=t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+      drawPaper(g,eased);
+      if(t<1) requestAnimationFrame(tick);
+      else finishPaper(g,true,true);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* INTERAÇÃO DE PAPEL OFFLINE: a folha acompanha o cursor/dedo.
+     A virada só se completa ao cruzar o centro; se soltar antes, volta com mola suave. */
+  let hand=null, drag=null, suppressClickUntil=0, dragAnimation=0;
+  const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+  const getTarget=dir=>{
+    if(dir>0){
+      if(atEnd())return hasLock?'locked':null;
+      return mode==='single'?p+1:(p===0?1:view().l+2);
+    }
+    if(p===0)return null;
+    return mode==='single'?p-1:(view().l<=1?0:view().l-2);
+  };
+  /* A curvatura é dividida em 24 tiras 3D. Diferente de um painel rígido,
+     a ponta curva ao ser puxada e o verso revela a página seguinte. */
+  const SLICES=30;
+  function clearCurl(){
+    leaf.classList.remove('curl-on');
+    leaf.querySelector('.curl-strips')?.remove();
+  }
+  function buildCurl(front,back,dir){
+    clearCurl();
+    const W=leaf.getBoundingClientRect().width;
+    const H=leaf.getBoundingClientRect().height;
+    if(W<2||H<2)return null;
+    const fullW=W, sw=W/SLICES;
+    const wrap=document.createElement('div');wrap.className='curl-strips'+(dir<0?' reverse':'');
+    const items=[];
+    for(let i=0;i<SLICES;i++){
+      const el=document.createElement('div');el.className='curl-strip';
+      el.style.width=(sw+1.2)+'px';
+      const sides=[];
+      for(const kind of ['front','back']){
+        const side=document.createElement('div');side.className='curl-face '+kind;
+        const im=document.createElement('img');im.draggable=false;im.alt='';
+        const tex=kind==='front'?front:back;
+        if(tex!=null){
+          im.src=pages[tex];
+          im.style.width=fullW+'px';
+          // A arte do verso deve ser lida corretamente quando aberta à esquerda.
+          const segment=(kind==='front' ? (dir>0?i:SLICES-1-i) : (dir>0?SLICES-1-i:i));
+          im.style.left=(-(dir<0?(SLICES-segment-1)*sw:segment*sw))+'px';
+          side.appendChild(im);
+        } else side.style.background='transparent';
+        el.appendChild(side);sides.push(side);
+      }
+      wrap.appendChild(el);items.push({el,sides});
+    }
+    leaf.appendChild(wrap);leaf.classList.add('curl-on');
+    return {wrap,items,w:W,h:H,sw};
+  }
+  function startPaper(dir,target,startY,customFrom=null,customTo=null){
+    if(target==='locked')return {dir,target,progress:0,raw:true};
+    if(typeof target!=='number'||target<0||target>last)return null;
+    const from=customFrom||view(), to=customTo||view(target),dbl=mode==='double';
+    let front=null,back=null,after=()=>{};
+    if(dbl&&dir>0){front=from.r;back=to.l;put(imR,to.r);leaf.style.left='50%';leaf.style.transformOrigin='left center';after=()=>put(imL,to.l);}
+    else if(dbl){front=from.l;back=to.r;put(imL,to.l);leaf.style.left='0';leaf.style.transformOrigin='right center';after=()=>put(imR,to.r);}
+    else if(dir>0){front=from.l;put(imL,to.l);leaf.style.left='0';leaf.style.transformOrigin='left center';}
+    else{front=to.l;leaf.style.left='0';leaf.style.transformOrigin='left center';after=()=>put(imL,to.l);}
+    book.classList.remove('single-cover');
+    face(fFront,front);face(fBack,back);leaf.hidden=false;
+    leaf.style.transform='none';
+    book.classList.add('is-dragging','is-turning');
+    const paper=buildCurl(front,back,dir);
+    const info={dir,target,progress:0,startY,after,from,to,dbl,raw:false,paper};
+    drawPaper(info,0);
+    return info;
+  }
+  function drawPaper(g,t){
+    g.progress=clamp(t);
+    if(g.raw)return;
+    const revSingle= !g.dbl && g.dir<0;
+    const travel=revSingle?1-t:t;
+    const bend=Math.sin(Math.PI*travel);
+    // Dobra que migra da ponta livre para a lombada, em vez de girar tudo de uma vez.
+    // A curvatura é localizada: a região ainda apoiada permanece plana.
+    const crease=1.16-1.56*travel;
+    const spread=.30+.17*bend;
+    const smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
+    leaf.style.transform='none';
+    leaf.style.setProperty('--curl-shadow',String(.08+.62*bend));
+    if(g.paper){
+      const {items,sw,w}=g.paper;
+      let x=0,z=0;
+      const tip=(g.startY-.5)*Math.min(1,bend*1.6);
+      for(let i=0;i<items.length;i++){
+        const u=(i+.5)/items.length;
+        const theta=-Math.PI*smooth((u-crease)/spread);
+        // Continuidade entre as tiras: integramos a tangente à superfície.
+        const X=x,Z=z;
+        x+=Math.cos(theta)*sw;
+        z-=Math.sin(theta)*sw;
+        const {el,sides}=items[i];
+        const warp=tip*Math.pow(u,1.8)*w*.075;
+        el.style.transform='translate3d('+X.toFixed(2)+'px,'+warp.toFixed(2)+'px,'+Z.toFixed(2)+'px) rotateY('+theta.toFixed(5)+'rad)';
+        const shade=Math.min(.38,Math.abs(Math.sin(theta))*.24+bend*.065);
+        sides[0].style.setProperty('--strip-shadow',String(shade));
+        sides[1].style.setProperty('--strip-shadow',String(shade*.6));
+      }
+    }else{
+      // Fallback simples, caso o browser não aceite transformações 3D.
+      leaf.style.transform='rotateY('+(-Math.PI*travel)+'rad)';
+    }
+    $('i',fFront).style.opacity=String(.42*bend);
+    $('i',fBack).style.opacity=String(.2*bend);
+  }
+  function finishPaper(g,commit,automatic=false){
+    cancelAnimationFrame(dragAnimation);
+    ++autoCurlToken;
+    clearCurl();
+    book.classList.remove('is-dragging','is-turning');
+    leaf.hidden=true;leaf.style.transform='';leaf.style.removeProperty('--curl-shadow');
+    book.classList.toggle('single-cover',mode==='double' && (commit?g.target:p)===0);
+    if(commit){p=g.target;}
+    // Troca instantânea depois que a folha pousa, sem quadro branco.
+    if(automatic){
+      put(imL,g.to.l);put(imR,g.to.r);
+      book.classList.toggle('pair',g.to.l!=null&&g.to.r!=null);
+      book.classList.toggle('single-cover',mode==='double'&&g.to.l===null&&g.to.r===0);
+    }else render(0);
+  }
+  function releasePaper(commit){
+    if(!drag)return;
+    const g=drag;drag=null;
+    if(g.raw){if(commit){locked=true;render(1);}return;}
+    const start=g.progress,target=commit?1:0;
+    if(reduceMotion.matches){finishPaper(g,commit);return;}
+    const duration=Math.max(260,Math.round(680*Math.abs(target-start)));
+    const begin=performance.now();
+    function frame(now){
+      const u=clamp((now-begin)/duration);
+      const smooth=1-Math.pow(1-u,3);
+      drawPaper(g,start+(target-start)*smooth);
+      if(u<1)dragAnimation=requestAnimationFrame(frame);
+      else finishPaper(g,commit);
+    }
+    dragAnimation=requestAnimationFrame(frame);
   }
 
   async function render(dir=0){
@@ -648,9 +1280,21 @@ function makeViewer({pages, thumbs=pages, total=pages.length, stage, prevBtn, ne
     await Promise.all([ready(v.l), ready(v.r)]);
     if(my !== ticket) return;                       /* chegou um clique mais novo */
     endFlip();                                      /* conclui na hora um flip ainda em curso */
+    // Se o modo mudar durante uma dobra, encerra somente a animação anterior.
+    if(book.classList.contains('is-turning')){
+      ++autoCurlToken; clearCurl();leaf.hidden=true;
+      book.classList.remove('is-dragging','is-turning');
+    }
     const from = shown, motion = !reduceMotion.matches && !!book.animate;
     const same = from && from.l === v.l && from.r === v.r;
     stage.dataset.mode = mode;
+    // A capa é uma página só, mesmo quando o modo escolhido é 'folha dupla'.
+    // Usar a largura de duas páginas aqui criava um vazio visual ao lado da capa.
+    // Durante a animação, a geometria só muda depois da conclusão da virada.
+    const coverOnly = mode==='double' && p===0 && !locked;
+    if(!from || !dir || same || shownMode!==mode || shownLocked){
+      book.classList.toggle('single-cover',coverOnly);
+    }
     book.hidden = locked;
     if(lockEl) lockEl.hidden = !locked;
     if(locked){
@@ -661,6 +1305,7 @@ function makeViewer({pages, thumbs=pages, total=pages.length, stage, prevBtn, ne
     } else {
       put(imL, v.l); put(imR, v.r);
       book.classList.toggle('pair', v.l != null && v.r != null);
+      book.classList.toggle('single-cover',coverOnly);
       if(motion && from) book.animate([{opacity:.3}, {opacity:1}], {duration:220, easing:'ease-out'});
     }
     shown = v; shownMode = mode; shownLocked = locked;
@@ -676,6 +1321,7 @@ function makeViewer({pages, thumbs=pages, total=pages.length, stage, prevBtn, ne
       if(locked) countEl.textContent = (last + 2) + '–' + total + ' / ' + total;
       else countEl.textContent = (s.length === 2 ? (s[0] + 1) + '–' + (s[1] + 1) : (s[0] + 1)) + ' / ' + total;
     }
+    corner.hidden = locked || (atEnd() && !hasLock);
     prevBtn.disabled = !locked && p === 0;
     nextBtn.disabled = locked || (atEnd() && !hasLock);
     tbs.forEach((b, k) => {
@@ -693,12 +1339,14 @@ function makeViewer({pages, thumbs=pages, total=pages.length, stage, prevBtn, ne
   function next(){
     if(locked) return;
     if(atEnd()){ if(hasLock){ locked = true; render(1); } return; }
+    pageSound();
     p = mode === 'single' ? p + 1 : (p === 0 ? 1 : view().l + 2);
     render(1);
   }
   function prev(){
     if(locked){ locked = false; render(-1); return; }
     if(p === 0) return;
+    pageSound();
     if(mode === 'single') p -= 1; else { const l = view().l; p = l <= 1 ? 0 : l - 2; }
     render(-1);
   }
@@ -724,8 +1372,8 @@ function makeViewer({pages, thumbs=pages, total=pages.length, stage, prevBtn, ne
   });
   if(hasLock){
     const b = document.createElement('button'); b.type = 'button'; b.className = 'tlock'; b.dataset.lock = '1';
-    b.setAttribute('aria-label', 'Páginas ' + (last + 2) + ' a ' + total + ': só na edição física');
-    b.innerHTML = '<span>+' + (total - pages.length) + '</span><span>no papel</span>';
+    b.setAttribute('aria-label', 'Páginas ' + (last + 2) + ' a ' + total + ': edição completa física ou digital');
+    b.innerHTML = '<span>+' + (total - pages.length) + '</span><span>na edição completa</span>';
     b.onclick = () => { if(!dragged) lock(); }; thumbsEl.appendChild(b); tbs.push(b);
   }
   /* sem barra de rolagem: com mouse, arraste a faixa (no toque, o deslize nativo continua valendo) */
@@ -744,31 +1392,66 @@ function makeViewer({pages, thumbs=pages, total=pages.length, stage, prevBtn, ne
     });
   })();
 
-  prevBtn.onclick = prev; nextBtn.onclick = next;
-
-  /* teclado (com o leitor em foco) */
-  stage.closest('section').addEventListener('keydown', e => {
-    if(e.target.closest('input,select,textarea')) return;
-    if(e.key === 'ArrowLeft'){ e.preventDefault(); prev(); }
-    if(e.key === 'ArrowRight'){ e.preventDefault(); next(); }
+  prevBtn.onclick=prev;nextBtn.onclick=next;
+  corner.addEventListener('click',e=>{
+    e.stopPropagation();if(performance.now()<suppressClickUntil)return;
+    next();
   });
-
-  /* clique/toque nas metades da página */
+  stage.closest('section').addEventListener('keydown',e=>{
+    if(e.target.closest('input,select,textarea,button'))return;
+    if(e.key==='ArrowLeft'){e.preventDefault();prev();}
+    if(e.key==='ArrowRight'){e.preventDefault();next();}
+  });
+  book.addEventListener('pointerdown',e=>{
+    if(locked||e.button!==0||book.classList.contains('is-turning'))return;
+    const rect=book.getBoundingClientRect();
+    const x=(e.clientX-rect.left)/rect.width;
+    const dir=mode==='double'?(x>=.5?1:-1):(x>=.36?1:-1);
+    const target=getTarget(dir);
+    if(target===null)return;
+    hand={id:e.pointerId,x:e.clientX,y:e.clientY,w:rect.width/(mode==='double'?2:1),
+      sy:clamp((e.clientY-rect.top)/rect.height),dir,target,moved:false};
+    try{book.setPointerCapture(e.pointerId);}catch(err){}
+  });
+  book.addEventListener('pointermove',e=>{
+    if(!hand||e.pointerId!==hand.id)return;
+    const dx=e.clientX-hand.x,dy=e.clientY-hand.y;
+    if(!hand.moved){
+      if(Math.abs(dy)>Math.abs(dx)*1.3&&Math.abs(dy)>10){hand=null;return;}
+      if(Math.abs(dx)<7)return;
+      /* Puxar o canto na direção da lombada. */
+      if(hand.dir>0&&dx>3||hand.dir<0&&dx< -3)return;
+      hand.moved=true;
+      // Arraste manual: som na primeira movimentação, não depois de soltar.
+      pageSound();
+      endFlip();cancelAnimationFrame(dragAnimation);
+      drag=startPaper(hand.dir,hand.target,hand.sy);
+      suppressClickUntil=performance.now()+800;
+    }
+    if(drag){
+      const span=Math.max(70,hand.w*1.45);
+      const progress=clamp((hand.dir>0?-dx:dx)/span);
+      drawPaper(drag,progress);
+    }
+  });
+  function endHand(e,aborted=false){
+    if(!hand||e.pointerId!==hand.id)return;
+    const moved=hand.moved;hand=null;
+    if(moved&&drag){
+      const progress=drag.progress;
+      releasePaper(!aborted&&progress>.28);
+      suppressClickUntil=performance.now()+900;
+    }
+  }
+  book.addEventListener('pointerup',e=>endHand(e));
+  book.addEventListener('pointercancel',e=>endHand(e,true));
   stage.classList.add('nav-click');
-  book.addEventListener('click', e => {
-    const r = book.getBoundingClientRect();
-    (e.clientX - r.left > r.width / 2 ? next : prev)();
+  book.addEventListener('click',e=>{
+    if(performance.now()<suppressClickUntil)return;
+    if(e.target.closest('.corner-next'))return;
+    const r=book.getBoundingClientRect();
+    (e.clientX-r.left>r.width/2?next:prev)();
   });
-
-  /* gesto de arrastar — ignora rolagem vertical */
-  let t0 = null;
-  stage.addEventListener('touchstart', e => { const t = e.touches[0]; t0 = {x:t.clientX, y:t.clientY}; }, {passive:true});
-  stage.addEventListener('touchend', e => {
-    if(!t0) return;
-    const t = e.changedTouches[0], dx = t.clientX - t0.x, dy = t.clientY - t0.y; t0 = null;
-    if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5){ dx < 0 ? next() : prev(); }
-  }, {passive:true});
-  stage.addEventListener('touchcancel', () => { t0 = null; }, {passive:true});
 
   render();
   return {setMode, next, prev, goTo, getMode:() => mode, getPage:() => p};
@@ -782,7 +1465,7 @@ const revViewer = makeViewer({
   onLock:({from, to, lastFree}) => {
     $('#lock-kicker').textContent = 'Páginas ' + from + ' a ' + to;
     $('#lock-text').textContent = 'Você leu até a página ' + lastFree + '. As outras ' + (to - lastFree) +
-      ' foram feitas para folhear, dobrar, riscar e guardar: a experiência completa da PITICO está na edição física.';
+      ' estão na edição completa. Escolha como quer continuar: edição física para guardar ou edição digital para ler na tela.';
     $('#lock-back').textContent = '← Voltar para a página ' + lastFree;
   }
 });
@@ -974,7 +1657,7 @@ function check(input){
 }
 function validate(form){
   let first = null;
-  [...form.elements].forEach(el => { if(el.name && RULES[el.name] && !check(el) && !first) first = el; });
+  [...form.elements].forEach(el => { if(el.name && RULES[el.name] && !el.closest('[hidden]') && !check(el) && !first) first = el; });
   if(first) first.focus();
   return !first;
 }
@@ -1000,17 +1683,39 @@ const mask = {
    ════════════════════════════════════════════════════════════════════ */
 const Shop = (() => {
   const home = $('#home'), loja = $('#loja');
-  const ROUTES = {'#comprar':'produto', '#conta':'conta', '#checkout':'checkout'};
-  const P = PITICO_CONFIG.produto, PAY = PITICO_CONFIG.pagamento, FRETE = PITICO_CONFIG.frete;
+  const ROUTES = {'#comprar':'produto', '#conta':'conta', '#checkout':'checkout', '#perfil':'perfil', '#leitura':'leitura'};
+  const P = PITICO_CONFIG.produto, DIG = PITICO_CONFIG.digital, PAY = PITICO_CONFIG.pagamento, FRETE = PITICO_CONFIG.frete, LIB = PITICO_CONFIG.biblioteca;
   const fLogin = $('#f-login'), fSignup = $('#f-signup'), fRecover = $('#f-recover'), fNew = $('#f-newpass'), fCo = $('#f-checkout');
   const authMsg = $('#auth-msg'), coMsg = $('#co-msg');
-  let wantCheckout = false, freteCentavos = null, started = false, cur = '';
+  let wantCheckout = false, wantProfile = false, freteCentavos = null, started = false, cur = '', edition = 'physical';
+  let ownedEdicoes=[], ownedPedidos=[], librarySeq=0, loadedFor='', activeRead=null, currentProfileTab='editions';
   const hdr = $('#hdr'), menuBtn = $('#menu-btn'), buybar = $('#buybar');
 
   /* conteúdo fixo */
-  $('#prod-cover').src = REVISTA[0]; $('#prod-back').src = REVISTA_CONTRACAPA; $('#sum-cover').src = REVISTA_T[0];
+  $('#prod-cover').src = REVISTA[0]; $('#prod-back').src = REVISTA_CONTRACAPA; $('#sum-cover').src = REVISTA_T[0]; $('#digital-cover-img').src = REVISTA[0];
   $('#prod-price').textContent = $('#sum-price').textContent = $('#bar-price').textContent = brl(P.precoCentavos);
   
+  function chooseEdition(which){
+    edition=which==='digital'?'digital':'physical';
+    const digi=edition==='digital';
+    $('#prod-fisica').hidden=digi;$('#prod-digital').hidden=!digi;
+    $('#edition-physical').classList.toggle('on',!digi);$('#edition-digital').classList.toggle('on',digi);
+    $('#edition-physical').setAttribute('aria-pressed',String(!digi));$('#edition-digital').setAttribute('aria-pressed',String(digi));
+    $('#digital-price').textContent=brl(DIG.precoCentavos);
+    $('#digital-buy-link').hidden=false;
+    $('#digital-buy-link').href='#checkout';
+    $('#digital-pending').textContent=PAY.endpoint
+      ? 'Pagamento seguro. A edição será liberada na sua biblioteca após a confirmação.'
+      : 'R$ 39,90. O checkout será habilitado quando o serviço de pagamento estiver conectado.';
+    $('#digital-pending').hidden=false;
+    buybar.hidden=digi || cur!=='#comprar';
+    document.body.classList.toggle('has-buybar',!digi && cur==='#comprar');
+    totals();
+  }
+  $('#edition-physical').onclick=()=>chooseEdition('physical');
+  $('#edition-digital').onclick=()=>chooseEdition('digital');
+  chooseEdition('physical');
+
   const ufSel = fCo.elements.uf;
   'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ').forEach(u => ufSel.add(new Option(u, u)));
   $('#auth-off').hidden = Auth.enabled;
@@ -1020,8 +1725,19 @@ const Shop = (() => {
 
   function say(el, text, kind){ el.hidden = !text; el.textContent = text || ''; el.className = 'note' + (kind ? ' ' + kind : ''); }
   function totals(){
+    const digi=edition==='digital';
+    const item=digi?DIG:P;
+    $('#shipping-fields').hidden=digi;
+    $('#digital-delivery').hidden=!digi;
+    $('#sum-frete').hidden=digi;
+    $('#sum-frete-label').hidden=digi;
+    $('#sum-frete-note').hidden=digi;
+    $('#sum-kind').textContent=digi?'Edição digital · acesso na sua conta':'Edição física · 1 unidade';
+    $('#sum-price').textContent=brl(item.precoCentavos);
     $('#sum-frete').textContent = freteCentavos == null ? 'a calcular' : (freteCentavos === 0 ? 'grátis' : brl(freteCentavos));
-    $('#sum-total').textContent = brl(P.precoCentavos + (freteCentavos || 0)) + (freteCentavos == null ? ' + frete' : '');
+    $('#sum-total').textContent=digi?brl(DIG.precoCentavos):brl(P.precoCentavos + (freteCentavos || 0)) + (freteCentavos == null ? ' + frete' : '');
+    $('#pay-btn').textContent=PAY.endpoint?(digi?'Pagar edição digital':'Ir para o pagamento'):'Pagamento indisponível';
+    $('#pay-btn').disabled=!PAY.endpoint;
   }
   function showForm(which){
     [fLogin, fSignup, fRecover, fNew].forEach(f => { f.hidden = f !== which; });
@@ -1038,13 +1754,18 @@ const Shop = (() => {
       if(Auth.logged && withOut){ el.append(' '); const b = document.createElement('button'); b.type = 'button'; b.className = 'linkbtn'; b.textContent = 'Sair'; b.dataset.logout = ''; el.append(b); }
     });
     $('#auth-logged').hidden = !Auth.logged || !fNew.hidden;
+    if(Auth.logged){ $('#profile-email').textContent=email||''; $('#profile-name').textContent=name||'Leitor PITICO'; $('#profile-initial').textContent=String(name||email||'P').charAt(0).toUpperCase(); }
     $('#auth-forms').hidden = Auth.logged && fNew.hidden;
     if(Auth.logged){
       if(name && !fCo.elements.nome.value) fCo.elements.nome.value = name;
       if(email){ fCo.elements.email.value = email; fCo.elements.email.readOnly = true; }
     } else { fCo.elements.email.readOnly = false; }
   }
-  Auth.onChange(() => { syncUser(); if(started) route(false); });
+  Auth.onChange(() => {
+    librarySeq++;loadedFor='';ownedEdicoes=[];ownedPedidos=[];activeRead=null;
+    $('#reader-frame').removeAttribute('src');
+    syncUser(); if(started) route(false);
+  });
 
   /* ── cabeçalho: transparente sobre o hero, sólido ao rolar; menu em painel no celular ── */
   function paintHeader(){ hdr.classList.toggle('top', !home.hidden && window.scrollY < 24); }
@@ -1057,6 +1778,110 @@ const Shop = (() => {
   menuBtn.addEventListener('click', () => menu(!hdr.classList.contains('open')));
   document.addEventListener('keydown', e => { if(e.key === 'Escape') menu(false); });
   window.addEventListener('resize', () => { if(window.innerWidth > 760) menu(false); });
+
+
+  /* PERFIL — aquisição confirmada por servidor, nunca pelo navegador */
+  function uiProfileTab(which){
+    currentProfileTab=which==='orders'?'orders':'editions';
+    const orders=currentProfileTab==='orders';
+    $('#tab-editions').setAttribute('aria-selected',String(!orders));
+    $('#tab-orders').setAttribute('aria-selected',String(orders));
+    $('#profile-editions').hidden=orders;$('#profile-orders').hidden=!orders;
+  }
+  $('#tab-editions').onclick=()=>uiProfileTab('editions');
+  $('#tab-orders').onclick=()=>uiProfileTab('orders');
+  $('#profile-refresh').onclick=()=>refreshLibrary(true);
+  function profileStatus(msg,kind=''){
+    const el=$('#profile-status');el.hidden=!msg;el.textContent=msg||'';
+    el.className='note'+(kind?' '+kind:'');
+  }
+  function emptyProfile(title,desc,href,label){
+    const div=document.createElement('div');div.className='profile-empty';
+    const h=document.createElement('h3');h.textContent=title;
+    const p=document.createElement('p');p.textContent=desc;
+    const a=document.createElement('a');a.className='btn';a.href=href;a.textContent=label;
+    div.append(h,p,a);return div;
+  }
+  function validHttpsUrl(raw){
+    try{const u=new URL(raw);return u.protocol==='https:'?u.href:null;}catch(e){return null;}
+  }
+  function renderProfileData(){
+    const list=$('#edition-library');list.replaceChildren();
+    if(!ownedEdicoes.length){
+      list.append(emptyProfile('Sua coleção começa aqui.',
+        'Depois de comprar uma edição digital, ela vai aparecer aqui para você ler sempre que quiser.',
+        '#comprar','Conhecer edição 01'));
+    }else{
+      ownedEdicoes.forEach((ed)=>{
+        const card=document.createElement('article');card.className='edition-card';
+        const cover=document.createElement('img');cover.src=REVISTA[0];cover.alt='Capa da revista PITICO';
+        const content=document.createElement('div');
+        const tag=document.createElement('span');tag.className='eyebrow';tag.textContent='Na sua biblioteca';
+        const title=document.createElement('h3');title.textContent=ed.titulo||'Revista PITICO';
+        const desc=document.createElement('p');desc.textContent='Sua edição digital está disponível na sua conta.';
+        const btn=document.createElement('button');btn.type='button';btn.className='btn red';btn.textContent='Ler edição';
+        btn.onclick=()=>openOwnedEdition(ed.sku);
+        content.append(tag,title,desc,btn);card.append(cover,content);list.append(card);
+      });
+    }
+    const orderContainer=$('#orders-library');orderContainer.replaceChildren();
+    if(!ownedPedidos.length){
+      orderContainer.append(emptyProfile('Nenhum pedido por aqui.',
+        'Os pedidos vinculados à sua conta serão exibidos depois da primeira compra.',
+        '#comprar','Ver edições'));
+    }else{
+      const tbl=document.createElement('table');tbl.className='orders-table';
+      const thead=document.createElement('thead');const tr=document.createElement('tr');
+      ['Pedido','Edição','Data','Situação','Valor'].forEach(t=>{const th=document.createElement('th');th.textContent=t;tr.append(th);});thead.append(tr);tbl.append(thead);
+      const body=document.createElement('tbody');
+      ownedPedidos.forEach(o=>{
+        const r=document.createElement('tr');
+        let date='—';try{if(o.criado_em)date=new Intl.DateTimeFormat('pt-BR').format(new Date(o.criado_em));}catch(e){}
+        const cells=[String(o.id||'—'),String(o.titulo||o.sku||'Revista PITICO'),date,String(o.status||'Em análise'),
+          Number.isInteger(o.total_centavos)?brl(o.total_centavos):'—'];
+        cells.forEach((value,i)=>{const td=document.createElement('td');td.textContent=value;if(i===3)td.className='order-status';r.append(td);});body.append(r);
+      });tbl.append(body);orderContainer.append(tbl);
+    }
+  }
+  async function refreshLibrary(force=false){
+    const u=Auth.user;
+    if(!Auth.logged){profileStatus('');ownedEdicoes=[];ownedPedidos=[];renderProfileData();return;}
+    const accountId=String((u&&u.id)||(u&&u.email)||'');
+    if(!force && accountId && loadedFor===accountId)return;
+    const seq=++librarySeq;
+    if(!LIB.endpoint){ownedEdicoes=[];ownedPedidos=[];loadedFor='';renderProfileData();
+      profileStatus('Estamos preparando a conexão da biblioteca com as compras. Suas edições serão exibidas aqui depois que o pagamento for confirmado.');return;}
+    profileStatus('Buscando suas edições e pedidos…');
+    try{
+      const token=await Auth.token();if(!token)throw Error('Sessão expirada. Entre novamente.');
+      const res=await fetch(LIB.endpoint,{method:'GET',headers:{'Authorization':'Bearer '+token,'Accept':'application/json'},cache:'no-store'});
+      if(!res.ok)throw Error('Não foi possível consultar sua biblioteca.');
+      const data=await res.json();if(seq!==librarySeq)return;
+      const entries=Array.isArray(data.edicoes)?data.edicoes:[];
+      // O backend deve retornar apenas compras verificadas. Exija um URL assinado seguro.
+      ownedEdicoes=entries.filter(e=>e&&e.sku&&validHttpsUrl(e.leitura_url)).map(e=>({...e,leitura_url:validHttpsUrl(e.leitura_url)}));
+      ownedPedidos=Array.isArray(data.pedidos)?data.pedidos:[];
+      loadedFor=accountId;renderProfileData();profileStatus('');
+    }catch(err){if(seq!==librarySeq)return;loadedFor='';ownedEdicoes=[];ownedPedidos=[];renderProfileData();profileStatus(err.message||'Não conseguimos consultar sua biblioteca.','bad');}
+  }
+  function openOwnedEdition(sku){
+    if(!Auth.logged){wantProfile=true;nav('#conta');return;}
+    const ed=ownedEdicoes.find(e=>e.sku===sku&&validHttpsUrl(e.leitura_url));
+    if(!ed){nav('#perfil');return;}
+    activeRead={sku:ed.sku,title:ed.titulo||'PITICO · edição digital',url:ed.leitura_url};
+    nav('#leitura');
+  }
+  function renderReader(){
+    const ed=Auth.logged&&activeRead&&ownedEdicoes.find(e=>e.sku===activeRead.sku&&e.leitura_url===activeRead.url);
+    const src=ed&&validHttpsUrl(ed.leitura_url);
+    $('#reader-locked').hidden=!!src;
+    $('#reader-content').hidden=!src;
+    $('#reader-open').hidden=!src;
+    if(src){$('#reader-title').textContent=activeRead.title;
+      if($('#reader-frame').src!==src)$('#reader-frame').src=src;
+      $('#reader-open').href=src;
+    }else{$('#reader-frame').removeAttribute('src');$('#reader-open').href='#perfil';}
+  }
 
   /* ── rotas ──
      A navegação não depende de a URL mudar: o destino fica em `cur` e o histórico é só um
@@ -1073,8 +1898,9 @@ const Shop = (() => {
     document.querySelectorAll('header nav a').forEach(a => {
       (step && a.getAttribute('href') === '#comprar') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
     });
+    $('#shop-steps').hidden=step==='perfil'||step==='leitura';
     const bar = step === 'produto';
-    buybar.hidden = !bar; document.body.classList.toggle('has-buybar', bar);
+    buybar.hidden = !bar || edition==='digital'; document.body.classList.toggle('has-buybar', bar && edition!=='digital');
     if(!step){
       const was = home.hidden; home.hidden = false; loja.hidden = true;
       if(scroll){
@@ -1085,12 +1911,20 @@ const Shop = (() => {
       paintHeader(); return;
     }
     home.hidden = true; loja.hidden = false;
-    ['produto', 'conta', 'checkout'].forEach(s => {
+    ['produto', 'conta', 'checkout', 'perfil', 'leitura'].forEach(s => {
       const sec = $('#st-' + s), on = s === step; sec.hidden = !on;
       if(on){ sec.classList.remove('view-in'); void sec.offsetWidth; sec.classList.add('view-in'); }
-      const li = $('.steps [data-step=' + s + ']'); on ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current');
+      const li = $('.steps [data-step=' + s + ']'); if(li)on ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current');
     });
     $('#co-preview').hidden = !(step === 'checkout' && !Auth.enabled);
+    if(step==='checkout')totals();
+    if(step==='perfil'){
+      $('#profile-auth-required').hidden=Auth.logged;
+      $('#profile-main').hidden=!Auth.logged;
+      uiProfileTab(currentProfileTab);
+      if(Auth.logged)refreshLibrary();
+    }
+    if(step==='leitura')renderReader();
     window.scrollTo(0, 0); paintHeader();
     $('#h-' + step).focus({preventScroll:true});
   }
@@ -1103,11 +1937,16 @@ const Shop = (() => {
     const a = e.target.closest('a[href^="#"]'); if(!a) return;
     e.preventDefault(); menu(false);
     let hash = a.getAttribute('href');
+    if(a.hasAttribute('data-product-choice')) chooseEdition(a.dataset.productChoice);
+    if(hash==='#perfil'&&!Auth.logged)wantProfile=true;
     if(a.hasAttribute('data-buy') && !Auth.logged && Auth.enabled){ wantCheckout = true; hash = '#conta'; }
     else if(a.hasAttribute('data-buy') && !Auth.enabled){ hash = '#conta'; }
     nav(hash);
   });
-  function afterLogin(){ if(wantCheckout || cur === '#conta'){ wantCheckout = false; nav('#checkout'); } }
+  function afterLogin(){
+    if(wantCheckout){wantCheckout=false;wantProfile=false;nav('#checkout');return;}
+    wantProfile=false;nav('#perfil');
+  }
 
   /* ── conta ── */
   $('#tab-login').onclick = () => { say(authMsg); showForm(fLogin); };
@@ -1174,12 +2013,16 @@ const Shop = (() => {
     const t = await Auth.token();
     if(!t){ nav('#conta'); return; }
     const d = Object.fromEntries(new FormData(fCo));
-    const pedido = {
-      itens:[{sku:P.sku, nome:P.nome, quantidade:1, preco_centavos:P.precoCentavos}],
-      frete_centavos:freteCentavos,
-      comprador:{nome:d.nome.trim(), email:d.email.trim(), cpf:digits(d.cpf), telefone:digits(d.telefone)},
-      entrega:{cep:digits(d.cep), rua:d.rua.trim(), numero:d.numero.trim(), complemento:d.complemento.trim(), bairro:d.bairro.trim(), cidade:d.cidade.trim(), uf:d.uf}
+    const digital=edition==='digital', item=digital?DIG:P;
+    const pedido={
+      tipo:digital?'digital':'fisica',
+      itens:[{sku:item.sku,nome:item.nome,quantidade:1,preco_centavos:item.precoCentavos}],
+      comprador:{nome:d.nome.trim(),email:d.email.trim(),cpf:digits(d.cpf),telefone:digits(d.telefone)}
     };
+    if(!digital){
+      pedido.frete_centavos=freteCentavos;
+      pedido.entrega={cep:digits(d.cep),rua:d.rua.trim(),numero:d.numero.trim(),complemento:d.complemento.trim(),bairro:d.bairro.trim(),cidade:d.cidade.trim(),uf:d.uf};
+    }
     busy(fCo, true);
     try{
       const r = await fetch(PAY.endpoint, {method:'POST', headers:{'Content-Type':'application/json', Authorization:'Bearer ' + t}, body:JSON.stringify(pedido)});
